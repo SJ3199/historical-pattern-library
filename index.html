@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>历史纹样图库 · 世界装饰纹样收藏</title>
+<meta name="description" content="收录世界各地历史重复纹样，每种附来源链接，可预览无缝平铺并下载 SVG。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f4; --panel:#ffffff; --ink:#161616; --muted:#65655f; --line:#dedbd2;
+  --red:#b42318; --red-ink:#ffffff; --bronze:#8a6d3b; --stage:#141311; --stage-ink:#f2efe6;
+  --chip:#efeee8; --shadow:0 24px 70px rgba(20,18,12,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111110;--panel:#1b1b19;--ink:#f0eee6;--muted:#a8a69c;--line:#33322d;
+  --red:#e05244;--bronze:#c9a45d;--chip:#232320;--shadow:0 24px 70px rgba(0,0,0,.6);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.serif{font-family:"Noto Serif SC",serif}
+.latin{font-family:"EB Garamond",serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+
+/* slim museum nav */
+nav.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:30px;height:58px}
+nav.top .mark{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;letter-spacing:.14em;white-space:nowrap}
+nav.top .mark i{font-style:normal;color:var(--red)}
+nav.top .links{display:flex;gap:26px;margin-left:auto}
+nav.top .links a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav.top .links a:hover{border-color:var(--red)}
+@media(max-width:640px){nav.top .links{gap:16px}nav.top .links a{font-size:13px}nav.top .mark{font-size:15px}}
+
+/* hero — dark gallery wall */
+.hero{background:var(--stage);color:var(--stage-ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:56px;
+  padding-top:64px;padding-bottom:56px;align-items:center}
+.hero .kicker{font-family:"EB Garamond",serif;font-size:16px;letter-spacing:.22em;color:#c9a45d;margin:0 0 20px}
+.hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(38px,5.6vw,68px);
+  line-height:1.18;margin:0 0 22px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#e05244}
+.hero .lede{color:#cfccc0;line-height:1.95;font-size:15.5px;max-width:560px;margin:0 0 32px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 24px;display:inline-flex;align-items:center;gap:9px;font-weight:700;
+  font-size:14.5px;border:1px solid var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:#8f1c12;border-color:#8f1c12}
+.btn.ghost{border-color:#55534a;color:var(--stage-ink)}
+.btn.ghost:hover{border-color:var(--stage-ink)}
+.btn.plain{background:var(--panel)}
+.btn.plain:hover{border-color:var(--red);color:var(--red)}
+.stagebox{position:relative}
+.stageframe{aspect-ratio:1/1;overflow:hidden;position:relative;background:#222}
+.stageframe .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.stageframe .slide.on{opacity:1}
+.stageframe svg{display:block;width:100%;height:100%}
+.stagecap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px}
+.stagecap .t{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700}
+.stagecap .s{color:#a8a69c;font-size:13px}
+.stagebars{display:flex;gap:6px;margin-top:12px}
+.stagebars button{flex:1;height:22px;padding:9px 0}
+.stagebars i{display:block;height:3px;background:#44423a;transition:background .3s}
+.stagebars button.on i{background:#e05244}
+.strip{border-top:1px solid #2c2b26;overflow:hidden;padding:0}
+.strip .track{display:flex;width:max-content;animation:drift 70s linear infinite}
+.strip .cell{width:92px;height:92px;flex:none}
+.strip .cell svg{display:block;width:100%;height:100%}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:44px}
+  .stageframe{aspect-ratio:4/3}
+}
+
+/* stats */
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:22px 18px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{font-family:"EB Garamond",serif;font-size:34px;font-weight:600;display:block;line-height:1}
+.stats span{color:var(--muted);font-size:13px}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(3){border-left:0;padding-left:0}.stats b{font-size:28px}}
+
+/* sections */
+section.block{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0}
+.sec-head .en{font-family:"EB Garamond",serif;font-style:italic;color:var(--muted);font-size:17px}
+.sec-note{color:var(--muted);line-height:1.85;font-size:14.5px;max-width:720px;margin:6px 0 30px}
+.reveal.in{animation:rise .7s ease both}
+
+/* curated exhibitions */
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.exhibit{text-align:left;padding:0;display:block;width:100%}
+.exhibit .tiles{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:4/3;overflow:hidden}
+.exhibit .tiles span{display:block;overflow:hidden}
+.exhibit .tiles span:first-child{grid-row:span 2}
+.exhibit .tiles svg{display:block;width:100%;height:100%;transition:transform .6s ease}
+.exhibit:hover .tiles svg{transform:scale(1.05)}
+.exhibit h3{font-family:"Noto Serif SC",serif;font-size:21px;margin:16px 0 6px}
+.exhibit:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+.exhibit p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.exhibit .go{color:var(--red);font-weight:700;font-size:13.5px;margin-top:10px;display:inline-block}
+@media(max-width:900px){.exhibits{grid-template-columns:1fr;gap:36px}}
+
+/* collection toolbar — Met style */
+.toolbar{margin-top:6px}
+.searchrow{display:flex;gap:0;border:1px solid var(--ink);background:var(--panel)}
+.searchrow .field{flex:1;display:flex;align-items:center;gap:10px;padding:0 16px;min-width:0}
+.searchrow svg{flex:none;color:var(--muted)}
+.searchrow input{border:0;background:none;outline:none;width:100%;height:54px;font-size:16px}
+.searchrow input::placeholder{color:var(--muted)}
+.searchrow select{border:0;border-left:1px solid var(--line);background:none;padding:0 14px;max-width:38vw}
+.filterrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.filterrow .lbl{font-size:13px;color:var(--muted);font-weight:700;margin-right:4px;flex:none}
+.chip{min-height:38px;padding:6px 16px;border:1px solid var(--line);background:var(--panel);font-size:13.5px;border-radius:999px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.countline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:26px 0 20px;color:var(--muted);font-size:13.5px}
+.countline b{color:var(--ink)}
+.countline .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.countline select{min-height:40px;border:1px solid var(--line);background:var(--panel);padding:0 10px;border-radius:0}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{min-height:40px;padding:0 14px;font-size:13px;background:var(--panel)}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.textbtn{color:var(--red);font-weight:700;font-size:13.5px;padding:8px 2px}
+.textbtn:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* collection grid — tombstone labels, no card chrome */
+.grid{display:grid;gap:44px 28px;padding-bottom:16px}
+.grid.large{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 22px}
+.card{text-align:left;padding:0;display:block;width:100%;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card .tile{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--chip)}
+.card .tile svg{display:block;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.card:hover .tile svg,.card:focus-visible .tile svg{transform:scale(1.07)}
+.card .no{font-family:"EB Garamond",serif;color:var(--muted);font-size:14px;margin-top:14px;display:flex;justify-content:space-between}
+.card .no .src{color:var(--bronze);font-family:"Noto Sans SC",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.card h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:3px 0 4px;line-height:1.35}
+.grid.small .card h3{font-size:17px}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+.card .sub{color:var(--muted);font-size:13.5px;line-height:1.65}
+.card .en{font-family:"EB Garamond",serif;font-style:italic;color:var(--muted);font-size:14.5px}
+.empty{border:1px dashed var(--line);padding:64px 20px;text-align:center;color:var(--muted);line-height:1.9}
+@media(max-width:640px){
+  .grid.large{grid-template-columns:1fr;gap:38px}
+  .grid.small{grid-template-columns:repeat(2,1fr);gap:28px 16px}
+  .searchrow select{display:none}
+}
+
+/* regions index */
+.regionlist{border-top:1px solid var(--ink)}
+.regionrow{display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;width:100%;
+  text-align:left;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .15s}
+.regionrow:hover{background:var(--panel)}
+.regionrow .idx{font-family:"EB Garamond",serif;font-size:20px;color:var(--muted)}
+.regionrow .nm{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700}
+.regionrow .ex{color:var(--muted);font-size:13px}
+.regionrow .ct{font-family:"EB Garamond",serif;font-size:20px}
+.regionrow .ct small{font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.regionrow{grid-template-columns:40px 1fr auto}.regionrow .ex{display:none}}
+
+/* source & rights — dark */
+.sources{background:var(--stage);color:var(--stage-ink);margin-top:72px;padding:68px 0 72px}
+.sources h2{font-family:"Noto Serif SC",serif;font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 10px}
+.sources .en{font-family:"EB Garamond",serif;font-style:italic;color:#a8a69c;font-size:17px}
+.sources .lede{color:#cfccc0;line-height:1.95;font-size:15px;max-width:760px;margin:14px 0 42px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.principles div{border-top:2px solid #e05244;padding-top:18px}
+.principles h3{font-family:"Noto Serif SC",serif;font-size:19px;margin:0 0 10px}
+.principles p{color:#b9b6aa;line-height:1.9;font-size:14px;margin:0}
+@media(max-width:900px){.principles{grid-template-columns:1fr;gap:28px}}
+footer{padding:34px 0 48px;color:var(--muted);font-size:13px;line-height:1.9}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--ink);font-family:"Noto Serif SC",serif;letter-spacing:.12em}
+
+/* detail — object page */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(10,10,9,.66);backdrop-filter:blur(5px);
+  display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay.open{display:block}
+.sheet{background:var(--bg);max-width:1240px;margin:24px auto;box-shadow:var(--shadow);
+  animation:sheetup .45s cubic-bezier(.2,.8,.2,1) both;
+  margin-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px) + 16px))}
+@keyframes sheetup{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.sheet-head .crumb{color:var(--muted);font-size:13px}
+.sheet-head .crumb b{color:var(--ink)}
+.iconbtn{width:44px;height:44px;flex:none;border:1px solid var(--line);background:var(--panel);
+  display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.iconbtn:hover{border-color:var(--red);color:var(--red)}
+.detail{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
+.stagecol{background:var(--stage);color:var(--stage-ink);padding:26px;display:flex;flex-direction:column;gap:20px}
+.bigpreview{aspect-ratio:1/1;overflow:hidden;background:#222}
+.bigpreview svg{display:block;width:100%;height:100%}
+.unitrow{display:flex;gap:18px;align-items:flex-start}
+.unitbox{margin:0;width:118px;flex:none}
+.unitbox .u{width:118px;height:118px;outline:1.5px dashed #c9a45d;outline-offset:3px;overflow:hidden}
+.unitbox .u svg{display:block;width:100%;height:100%}
+.unitbox figcaption{font-size:12px;color:#a8a69c;margin-top:10px;text-align:center}
+.unitnote{font-size:13px;color:#b9b6aa;line-height:1.85;margin:2px 0 0}
+.unitnote b{color:var(--stage-ink)}
+.infocol{padding:30px 30px 34px;min-width:0}
+.infocol .no{font-family:"EB Garamond",serif;color:var(--muted);font-size:16px}
+.infocol h2{font-family:"Noto Serif SC",serif;font-size:36px;font-weight:900;margin:4px 0 4px;line-height:1.2}
+.infocol .en{font-family:"EB Garamond",serif;font-style:italic;color:var(--muted);font-size:18px;margin-bottom:20px}
+.facts{margin:0 0 20px;border-top:1px dotted var(--muted)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.facts dt{color:var(--muted);font-weight:700;font-size:12.5px;letter-spacing:.08em;padding-top:2px}
+.facts dd{margin:0;line-height:1.6}
+.desc{line-height:1.95;font-size:15px;margin:0 0 20px}
+.sourcebox{border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);padding:16px 18px;margin-bottom:22px}
+.sourcebox h4{margin:0 0 8px;font-size:13px;letter-spacing:.1em}
+.sourcebox p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.8}
+.sourcebox a{display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:700;
+  font-size:14px;text-decoration:none;word-break:break-all}
+.sourcebox a:hover{text-decoration:underline;text-underline-offset:4px}
+.tagbtns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.tagbtn{min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12.5px}
+.tagbtn:hover{border-color:var(--red);color:var(--red)}
+.ctl{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.ctl h4{margin:0 0 12px;font-size:13px;letter-spacing:.1em}
+.sliderrow{display:flex;align-items:center;gap:12px}
+.sliderrow input[type=range]{flex:1;accent-color:var(--red);height:36px;min-width:0}
+.sliderrow output{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);min-width:70px;text-align:right}
+.palettes{display:flex;flex-wrap:wrap;gap:8px}
+.palbtn{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:5px 13px 5px 8px;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.palbtn.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:700}
+.swatches{display:inline-flex}
+.swatches i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18);margin-left:-5px;display:block}
+.swatches i:first-child{margin-left:0}
+.colorrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.colorrow label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);min-height:40px}
+.colorrow input[type=color]{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);padding:3px;cursor:pointer}
+.hexrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hexchip{min-height:38px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  background:var(--panel);padding:5px 11px 5px 6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.hexchip i{width:20px;height:20px;border:1px solid rgba(0,0,0,.18);display:block}
+.dlrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.dlrow .btn{min-height:46px;padding:0 18px;font-size:14px}
+.related{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.related h4{margin:0 0 14px;font-size:13px;letter-spacing:.1em}
+.related .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.related button{padding:0;text-align:left}
+.related .t{display:block;aspect-ratio:1/1;overflow:hidden}
+.related .t svg{display:block;width:100%;height:100%;transition:transform .5s ease}
+.related button:hover .t svg{transform:scale(1.08)}
+.related .n{font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;margin-top:7px;display:block;line-height:1.4}
+.navrow{display:flex;justify-content:space-between;gap:10px;padding:16px 22px;border-top:1px solid var(--line)}
+.navrow .btn{min-height:46px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 22px);
+  background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:880px){
+  .detail{grid-template-columns:1fr}
+  .sheet{margin:0;min-height:100%}
+  .stagecol{padding:18px}
+  .infocol{padding:24px 20px 30px}
+  .infocol h2{font-size:30px}
+  .related .row{grid-template-columns:repeat(4,1fr);gap:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="主导航">
+  <div class="wrap">
+    <span class="mark">纹样<i>·</i>收藏</span>
+    <div class="links">
+      <a href="#exhibits">展览</a>
+      <a href="#collection">藏品</a>
+      <a href="#regions">地区</a>
+      <a href="#sources">来源</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">THE ORNAMENT COLLECTION</p>
+      <h1>人类把秩序，<br>织进<em>日常</em>。</h1>
+      <p class="lede">从商周青铜的云雷纹，到摩洛哥庭院的星形瓷砖；从日本和服的青海波，到安第斯的阶梯十字——这里收藏世界各地流传数百至数千年的重复纹样。每一种都附有可核查的来源链接，并复绘为可无缝平铺的矢量单元。</p>
+      <div class="actions">
+        <a class="btn solid" href="#collection">进入藏品</a>
+        <button class="btn ghost" id="randomBtn" type="button">随机漫游一种</button>
+      </div>
+    </div>
+    <div class="stagebox">
+      <div class="stageframe" id="stageFrame" role="button" tabindex="0" aria-label="打开当前展品详情"></div>
+      <div class="stagecap">
+        <span class="t" id="stageTitle"></span>
+        <span class="s" id="stageSub"></span>
+      </div>
+      <div class="stagebars" id="stageBars"></div>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="track" id="stripTrack"></div></div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b id="statCount">–</b><span>种历史纹样</span></div>
+    <div><b id="statRegions">–</b><span>个文化地区</span></div>
+    <div><b>100%</b><span>附来源链接</span></div>
+    <div><b>SVG</b><span>无缝平铺单元</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="block reveal" id="exhibits">
+    <div class="sec-head"><h2>三条观看线索</h2><span class="en">Curated pathways</span></div>
+    <p class="sec-note">像走进三间展厅：先看水如何被画成秩序，再看几何如何抵达无限，最后看花鸟生灵如何寄托人的愿望。</p>
+    <div class="exhibits" id="exhibitGrid"></div>
+  </section>
+
+  <section class="block" id="collection">
+    <div class="sec-head"><h2>藏品</h2><span class="en">Search the collection</span></div>
+    <p class="sec-note">按地区、类型或标签筛选，或直接搜索——回形纹、瓷砖、青海波、kente。点开任意一种，查看它的来历、来源与无缝平铺效果。</p>
+    <div class="toolbar">
+      <div class="searchrow">
+        <label class="field">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" placeholder="搜索纹样、地区、载体…" aria-label="搜索纹样">
+        </label>
+        <select id="tagSel" aria-label="按标签筛选"></select>
+      </div>
+      <div class="filterrow" id="regionChips"><span class="lbl">地区</span></div>
+      <div class="filterrow" id="typeChips"><span class="lbl">类型</span></div>
+    </div>
+    <div class="countline">
+      <span id="countText"></span>
+      <span class="tools">
+        <button class="textbtn" id="clearBtn" type="button">清除筛选</button>
+        <select id="sortSel" aria-label="排序方式">
+          <option value="curated">策展顺序</option>
+          <option value="name">按名称</option>
+          <option value="region">按地区</option>
+        </select>
+        <span class="seg" role="group" aria-label="视图大小">
+          <button type="button" id="viewLarge" class="on">大图</button>
+          <button type="button" id="viewSmall">小图</button>
+        </span>
+      </span>
+    </div>
+    <div class="grid large" id="grid"></div>
+    <div class="empty" id="empty" hidden>没有符合条件的纹样。<br>
+      <button class="textbtn" id="emptyClear" type="button">清除筛选，回到全部藏品</button>
+    </div>
+  </section>
+
+  <section class="block reveal" id="regions">
+    <div class="sec-head"><h2>按地区漫游</h2><span class="en">Browse by culture</span></div>
+    <p class="sec-note">纹样是文明的指纹。同一种回旋，在中国是吉祥绵长，在希腊是河流与永恒——点开一个地区，只看那里的纹样。</p>
+    <div class="regionlist" id="regionList"></div>
+  </section>
+</main>
+
+<section class="sources" id="sources">
+  <div class="wrap reveal">
+    <h2>来源与尊重</h2>
+    <span class="en">Provenance &amp; respect</span>
+    <p class="lede">这里的每一种纹样都不是凭空想象的：它在历史上真实存在过，至今仍能在博物馆藏品、古建筑与织物上找到。点开任意纹样，详情页都附有来源链接，下载的 SVG 文件里也写入了出处。</p>
+    <div class="principles">
+      <div>
+        <h3>有据可查</h3>
+        <p>每种纹样标注地区、年代与常见载体，并链接到维基百科、博物馆或政府文化机构的公开资料，供你核对它的历史与含义。</p>
+      </div>
+      <div>
+        <h3>复绘，而非伪造</h3>
+        <p>页面中的图形是依据历史母题重新绘制的矢量版本，为无缝平铺而作，并非文物原件的扫描或照片。我们不把复绘冒充真迹。</p>
+      </div>
+      <div>
+        <h3>尊重来源文化</h3>
+        <p>这些母题本身流传已久、属于公共领域；但肯特布、纳瓦霍织纹等承载着特定族群的身份与仪式含义，商用前请先了解并尊重其来源文化。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>纹样·收藏</b>　世界装饰纹样 · 每种附来源 · 无缝 SVG</span>
+    <span>图形为依据历史母题的矢量复绘 · 来源链接见各纹样详情</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="crumb" id="dCrumb"></span>
+      <button class="iconbtn" id="closeBtn" type="button" aria-label="关闭详情">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="detail">
+      <div class="stagecol">
+        <div class="bigpreview" id="bigPreview"></div>
+        <div class="unitrow">
+          <figure class="unitbox">
+            <div class="u" id="unitPreview"></div>
+            <figcaption>一个完整单元</figcaption>
+          </figure>
+          <p class="unitnote"><b>无缝平铺</b>——把这个单元上下左右重复排列，边缘的图形自然衔接，不错位、不断口。上方大图就是它无限复制的样子；下载的 SVG 可作单个单元，也可直接平铺成任意大小。</p>
+        </div>
+      </div>
+      <div class="infocol">
+        <div class="no" id="dNo"></div>
+        <h2 id="dName"></h2>
+        <div class="en" id="dEn"></div>
+        <dl class="facts">
+          <div><dt>地区</dt><dd id="dRegion"></dd></div>
+          <div><dt>年代</dt><dd id="dEra"></dd></div>
+          <div><dt>类型</dt><dd id="dType"></dd></div>
+          <div><dt>常见载体</dt><dd id="dMedium"></dd></div>
+        </dl>
+        <p class="desc" id="dDesc"></p>
+        <div class="sourcebox">
+          <h4>来源与依据</h4>
+          <p id="dSourceNote"></p>
+          <a id="dSourceLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <div class="tagbtns" id="dTags"></div>
+
+        <div class="ctl">
+          <h4>平铺工坊 · 大小</h4>
+          <div class="sliderrow">
+            <input type="range" id="sizeRange" min="28" max="260" step="2" value="104" aria-label="平铺单元大小">
+            <output id="sizeOut"></output>
+          </div>
+        </div>
+        <div class="ctl">
+          <h4>配色</h4>
+          <div class="palettes" id="palettes"></div>
+          <div class="colorrow">
+            <label>底色 <input type="color" id="cBg"></label>
+            <label>主色 <input type="color" id="cMain"></label>
+            <label>点缀 <input type="color" id="cAccent"></label>
+          </div>
+          <div class="hexrow" id="hexRow"></div>
+        </div>
+        <div class="dlrow">
+          <button class="btn solid" id="dlTile" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            下载单元 SVG
+          </button>
+          <button class="btn plain" id="dlTiled" type="button">平铺 SVG</button>
+          <button class="btn plain" id="dlPng" type="button">平铺 PNG</button>
+          <button class="btn plain" id="copySvg" type="button">复制 SVG 代码</button>
+          <button class="btn plain" id="copyCite" type="button">复制出处</button>
+        </div>
+        <div class="related">
+          <h4>同地区纹样</h4>
+          <div class="row" id="relatedRow"></div>
+        </div>
+      </div>
+    </div>
+    <div class="navrow">
+      <button class="btn plain" id="prevBtn" type="button">← 上一种</button>
+      <button class="btn plain" id="nextBtn" type="button">下一种 →</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- SVG helpers (tile is 120x120, drawn to wrap seamlessly) ---------- */
+const T=120;
+const Rr=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const Ci=(x,y,r,f,e="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const Ring=(x,y,r,s,w,e="")=>Ci(x,y,r,"none",`stroke="${s}" stroke-width="${w}" ${e}`);
+const Pa=(d,f,e="")=>`<path d="${d}" fill="${f}" ${e}/>`;
+const St=(d,s,w,e="")=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linejoin="miter" ${e}/>`;
+const Poly=(p,f,e="")=>`<polygon points="${p}" fill="${f}" ${e}/>`;
+const n1=v=>Math.round(v*10)/10;
+const pts=a=>a.map(p=>n1(p[0])+","+n1(p[1])).join(" ");
+function starP(x,y,ro,ri,n,rot=-90){const a=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,t=(rot+i*180/n)*Math.PI/180;a.push([x+r*Math.cos(t),y+r*Math.sin(t)]);}return pts(a);}
+function regP(x,y,r,n,rot=-90){const a=[];for(let i=0;i<n;i++){const t=(rot+i*360/n)*Math.PI/180;a.push([x+r*Math.cos(t),y+r*Math.sin(t)]);}return pts(a);}
+const diaP=(x,y,w,h)=>pts([[x,y-h/2],[x+w/2,y],[x,y+h/2],[x-w/2,y]]);
+function petal(x,y,len,wid,rot,f,e=""){return Pa(`M${x} ${y} Q${n1(x+wid)} ${n1(y-len*.45)} ${x} ${n1(y-len)} Q${n1(x-wid)} ${n1(y-len*.45)} ${x} ${y} Z`,f,`transform="rotate(${rot} ${x} ${y})" ${e}`);}
+function flower(x,y,r,n,f,cf,rot=0){let s="";for(let i=0;i<n;i++)s+=petal(x,y,r,r*.44,rot+i*360/n,f);return s+Ci(x,y,r*.27,cf);}
+function qfoil(x,y,r,f){const o=r*.52;return Ci(x-o,y-o,o,f)+Ci(x+o,y-o,o,f)+Ci(x-o,y+o,o,f)+Ci(x+o,y+o,o,f);}
+function spiralD(x,y,r,turns,dir,phase){let d="";const steps=64;for(let i=0;i<=steps;i++){const t=i/steps,a=phase+dir*t*turns*2*Math.PI,rr=1.5+t*(r-1.5);d+=(i?"L":"M")+n1(x+rr*Math.cos(a))+" "+n1(y+rr*Math.sin(a));}return d;}
+function sineD(y,amp,period,phase=0){let d="";for(let x=0;x<=120;x+=4){d+=(x?"L":"M")+x+" "+n1(y+amp*Math.sin((x/period+phase)*2*Math.PI));}return d;}
+function rep(fn){let s="";for(const dx of[-T,0,T])for(const dy of[-T,0,T])s+=`<g transform="translate(${dx} ${dy})">${fn()}</g>`;return s;}
+const corners=fn=>rep(()=>fn(0,0));
+function gridAt(fn,list){return list.map(p=>fn(p[0],p[1])).join("");}
+function boteh(x,y,s,rot,f,inner){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${Pa("M0 30 C-22 16 -24 -12 -8 -26 C2 -35 16 -32 18 -20 C19 -12 12 -8 7 -12 C14 -2 16 12 8 24 C5 29 2 30 0 30 Z",f)}${inner?Pa("M0 20 C-13 10 -14 -8 -5 -17 C1 -22 9 -20 10 -13 C11 -8 7 -5 4 -8 C9 0 9 10 4 17 C2 20 1 20 0 20 Z",inner):""}</g>`;}
+function fleur(x,y,s,f,ac){return `<g transform="translate(${x} ${y}) scale(${s})">${petal(0,4,42,13,0,f)}${petal(0,6,32,11,-52,f)}${petal(0,6,32,11,52,f)}${Ci(-24,12,7,f)}${Ci(24,12,7,f)}${Rr(-17,8,34,8,ac)}${petal(0,16,20,9,180,f)}</g>`;}
+function lotus(x,y,s,f,ac){let g="";for(const a of[-52,-26,0,26,52])g+=petal(0,10,36,12,a,a===0?ac:f);return `<g transform="translate(${x} ${y}) scale(${s})">${g}${St("M-26 16 Q0 26 26 16",f,4)}</g>`;}
+function tulip(x,y,s,f,ac,leaf){return `<g transform="translate(${x} ${y}) scale(${s})">${St("M0 34 C-2 18 2 8 0 -4",leaf,4.5)}${petal(0,30,30,8,-118,leaf)}${petal(0,30,30,8,118,leaf)}${petal(0,-2,36,12,0,f)}${petal(0,-2,30,10,-30,ac)}${petal(0,-2,30,10,30,ac)}</g>`;}
+function steppedCross(x,y,s,f){const u=[[-.2,-1],[.2,-1],[.2,-.6],[.6,-.6],[.6,-.2],[1,-.2],[1,.2],[.6,.2],[.6,.6],[.2,.6],[.2,1],[-.2,1],[-.2,.6],[-.6,.6],[-.6,.2],[-1,.2],[-1,-.2],[-.6,-.2],[-.6,-.6],[-.2,-.6]];return Poly(pts(u.map(p=>[x+p[0]*s,y+p[1]*s])),f);}
+function flame(x,y,s,rot,f,inner){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${Pa("M0 28 C-18 10 -12 -16 10 -32 C5 -15 18 -7 15 9 C13 21 6 28 0 28 Z",f)}${inner?Pa("M1 18 C-8 7 -5 -8 6 -18 C3 -7 10 -3 8 6 C7 13 4 18 1 18 Z",inner):""}</g>`;}
+/* ---------- pattern library ---------- */
+/* pal: [底色, 主色, 点缀, 辅色]; draw(p) returns one seamless 120x120 unit */
+const PATTERNS=[
+{id:"hui",name:"回形纹",en:"Huiwen · Square Spiral",region:"中国",era:"商周以来",type:"几何纹",medium:"青铜器、砖雕、木雕、织物边饰",tags:["回纹","吉祥","边饰","青铜"],
+ pal:["#26221c","#c8a45d","#9c3d2a","#e8dcc0"],
+ desc:"以方形回旋的线条构成，形似「回」字，寓意富贵不断头、吉祥绵长。是中国最古老的装饰母题之一，从商周青铜器到明清家具、砖雕边框随处可见。",
+ draw:p=>Rr(0,0,120,120,p[0])+corners((x,y)=>Poly(diaP(x,y,26,26),p[2])+Ci(x,y,4,p[3]))
+  +Rr(20,20,80,80,"none",`stroke="${p[1]}" stroke-width="8"`)+Rr(40,40,40,40,"none",`stroke="${p[1]}" stroke-width="8"`)
+  +Rr(20,56,20,8,p[0])+Rr(54,54,12,12,p[2])+Ci(60,60,3,p[3])},
+{id:"yunlei",name:"云雷纹",en:"Yunleiwen · Cloud & Thunder",region:"中国",era:"商周青铜时代",type:"几何纹",medium:"青铜器、陶器、玉器",tags:["青铜","漩涡","古代","吉祥"],
+ pal:["#173f3a","#d9c58a","#b5542f","#e9e2cf"],
+ desc:"圆转的漩涡象征云气与雷电，是商周青铜器上最常见的地纹。单个漩涡连续排布，象征生生不息的自然力量，后来演变为云纹与回纹。",
+ draw:p=>Rr(0,0,120,120,p[0])+gridAt((x,y)=>St(spiralD(x,y,21,2.1,1,0.4),p[1],5.5)+Ci(x,y,3,p[2]),[[30,30],[90,30],[30,90],[90,90]])
+  +gridAt((x,y)=>Ci(x,y,3.4,p[3]),[[60,0],[0,60],[120,60],[60,120],[60,60]])},
+{id:"wan",name:"万字纹",en:"Wanziwen · Wan Character",region:"中国",era:"唐代以来流行",type:"符号纹",medium:"织锦、窗棂、瓷器、建筑彩画",tags:["吉祥","织锦","窗棂","佛教"],
+ pal:["#7a1f1f","#e9d8a6","#c98a2d","#f4ead2"],
+ desc:"「卍」字在中国传统装饰中读作「万」，象征万福万寿、绵延不断。常以四方连续的方式铺满织锦与窗棂，称「万字不断头」。",
+ draw:p=>{const wan=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${St("M0 0 V-30 H-22 M0 0 H30 V-22 M0 0 V30 H22 M0 0 H-30 V22",p[1],9,'stroke-linecap="square"')}</g>`;
+  return Rr(0,0,120,120,p[0])+wan(60,60,1)+corners((x,y)=>wan(x,y,.62))+gridAt((x,y)=>Poly(diaP(x,y,13,13),p[2]),[[60,0],[0,60],[120,60],[60,120]]);}},
+{id:"binglie",name:"冰裂纹",en:"Bingliewen · Cracked Ice",region:"中国",era:"宋代以来",type:"自然纹",medium:"窗棂、瓷器开片、园林铺地",tags:["窗棂","瓷器","园林","不规则"],
+ pal:["#eef2f0","#5b7a86","#c4553b","#2e4a55"],
+ desc:"模仿冰面开裂的自然裂纹，线条疏密错落、无一重复。宋代哥窑瓷器的开片与江南园林的冰裂纹窗棂都以此为美，常点缀梅花，称「冰梅纹」。",
+ draw:p=>{const seg=[[0,34,38,18],[38,18,66,40],[66,40,96,22],[96,22,128,44],[38,18,30,58],[30,58,58,84],[58,84,44,124],[66,40,84,72],[84,72,58,84],[84,72,122,88],[30,58,-6,84],[58,84,92,104],[92,104,84,72],[66,40,58,-8],[96,22,104,-6],[30,58,58,84],[92,104,124,118],[0,34,30,58]];
+  const lines=rep(()=>seg.map(s=>St(`M${s[0]} ${s[1]} L${s[2]} ${s[3]}`,p[1],3.4,'stroke-linecap="round"')).join(""));
+  return Rr(0,0,120,120,p[0])+lines+flower(66,40,11,5,p[2],p[3])+flower(30,92,9,5,p[2],p[3])+flower(102,96,8,5,p[2],p[3]);}},
+{id:"chanzhi",name:"缠枝莲纹",en:"Scrolling Lotus Vine",region:"中国",era:"南北朝以来",type:"植物纹",medium:"瓷器、织锦、石雕",tags:["莲花","藤蔓","瓷器","吉祥"],
+ pal:["#efe6d0","#2f6b4f","#c25e7a","#b98a2f"],
+ desc:"藤蔓蜿蜒缠绕、莲花次第开放，象征生生不息与纯洁。自南北朝随佛教艺术传入后，成为瓷器与织锦上历久不衰的装饰，青花瓷上尤为常见。",
+ draw:p=>Rr(0,0,120,120,p[0])+St(sineD(78,17,120,0),p[1],5,'stroke-linecap="round"')
+  +petal(30,72,30,11,-38,p[1])+petal(90,84,30,11,142,p[1])+petal(90,72,24,9,38,p[3])+petal(30,84,24,9,-142,p[3])
+  +lotus(60,44,1.05,p[2],p[3])+corners((x,y)=>lotus(x,y,.55,p[2],p[3]))+Ci(0,78,4,p[2])+Ci(120,78,4,p[2])},
+{id:"tongqian",name:"铜钱纹",en:"Coin Pattern",region:"中国",era:"汉代以来",type:"符号纹",medium:"织锦、砖瓦、家具",tags:["吉祥","财富","织锦","圆形"],
+ pal:["#8c2f24","#e3b959","#f0dfb8","#5e1f18"],
+ desc:"以古代圆形方孔钱为母题，圆圈相叠、方孔居中，寓意招财进宝、圆满富足。汉代织锦中已大量出现，是中国吉祥纹样的代表之一。",
+ draw:p=>{const coin=(x,y)=>Ring(x,y,27,p[1],7)+Rr(x-9,y-9,18,18,"none",`stroke="${p[1]}" stroke-width="6"`)+Ci(x,y,2.6,p[2]);
+  return Rr(0,0,120,120,p[0])+gridAt(coin,[[0,0],[60,0],[120,0],[30,52],[90,52],[0,104],[60,104],[120,104],[30,-16],[90,-16],[30,120],[90,120]]);}},
+{id:"fangsheng",name:"方胜菱格纹",en:"Diamond Lattice",region:"中国",era:"汉代以来",type:"几何纹",medium:"织物、窗棂、漆器",tags:["菱形","格纹","织物","窗棂"],
+ pal:["#20303c","#d8c690","#b5542f","#7fa3a8"],
+ desc:"斜线交叉成菱形网格，交点缀以小菱形。方胜是古代妇女的首饰形状，菱格纹寓意同心、胜意，广泛用于织物与建筑格栅。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let k=-120;k<=240;k+=30){s+=St(`M${k} 0 L${k+120} 120`,p[1],3.2)+St(`M${k} 120 L${k+120} 0`,p[1],3.2);}
+  s+=gridAt((x,y)=>Poly(diaP(x,y,17,17),(x+y)%60===0?p[2]:p[3])+Ci(x,y,2.4,p[0]),[[0,0],[60,0],[120,0],[30,30],[90,30],[0,60],[60,60],[120,60],[30,90],[90,90],[0,120],[60,120],[120,120]]);return s;}},
+{id:"haishui",name:"海水纹",en:"Sea Wave Pattern",region:"中国",era:"宋代以来",type:"自然纹",medium:"官服补子、瓷器、织锦",tags:["波浪","海洋","官服","鳞纹"],
+ pal:["#17456b","#e8f0f2","#c9a45d","#2e7ea6"],
+ desc:"层层叠叠的波浪鳞片象征江海，寓意福山寿海。明清官服下摆的海水江崖纹、青花瓷的海水纹都源于此，是等级与吉祥的双重符号。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let row=6;row>=0;row--){const y=row*20,off=row%2?20:0;
+   for(let x=-40+off;x<160;x+=40){s+=Pa(`M${x} ${y} A20 20 0 0 1 ${x+40} ${y} Z`,row%2?p[3]:p[1],`stroke="${p[0]}" stroke-width="2.5"`)+Pa(`M${x+9} ${y} A11 11 0 0 1 ${x+31} ${y}`, "none",`stroke="${p[2]}" stroke-width="2.4" fill="none"`);}}
+  return s;}},
+{id:"guibei",name:"龟背纹",en:"Tortoise Shell",region:"中国",era:"唐代以来",type:"几何纹",medium:"织锦、瓷器、窗棂",tags:["六边形","长寿","织锦","格纹"],
+ pal:["#e9e0c8","#33523f","#b98a2f","#7a4a2b"],
+ desc:"六边形相连如龟甲，龟在中国文化中象征长寿与坚固。唐代织锦中已成熟，后广泛用于瓷器锦地与建筑窗棂。",
+ draw:p=>{const hex=(x,y,r)=>Poly(regP(x,y,r,6,0), "none",`stroke="${p[1]}" stroke-width="4.5"`)+Poly(regP(x,y,r*.55,6,0),"none",`stroke="${p[2]}" stroke-width="3"`)+Ci(x,y,3.4,p[3]);
+  return Rr(0,0,120,120,p[0])+gridAt((x,y)=>hex(x,y,27),[[30,30],[90,30],[60,60],[30,90],[90,90]])+corners((x,y)=>hex(x,y,27));}},
+{id:"ruyi",name:"如意云纹",en:"Ruyi Cloud",region:"中国",era:"汉代以来",type:"自然纹",medium:"织锦、瓷器、建筑彩画",tags:["云纹","吉祥","如意","卷曲"],
+ pal:["#2b3a67","#e6d7ae","#c4553b","#8fb0c9"],
+ desc:"云头卷曲如灵芝、如意，象征高升与如意。汉代云气纹演变而来，是中国装饰中最具代表性的云纹形态，遍布织锦、瓷器与宫殿彩画。",
+ draw:p=>{const cloud=(x,y,s,flip)=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">${St(spiralD(-8,0,15,1.7,1,2.6),p[1],6,'stroke-linecap="round"')}${St("M2 8 Q26 16 44 2 Q30 -4 18 2",p[1],6,'stroke-linecap="round"')}${Ci(-8,0,3.4,p[2])}</g>`;
+  return Rr(0,0,120,120,p[0])+cloud(34,34,1,1)+cloud(86,88,1,-1)+cloud(94,20,.62,-1)+cloud(26,104,.62,1)+gridAt((x,y)=>Ci(x,y,3,p[3]),[[60,60],[0,60],[120,60]]);}},
+{id:"seigaiha",name:"青海波",en:"Seigaiha · Blue Ocean Waves",region:"日本",era:"平安时代以来",type:"自然纹",medium:"和服、陶器、漆器",tags:["波浪","和风","扇形","海洋"],
+ pal:["#f4f1e8","#1f4e79","#7fb0c9","#c4553b"],
+ desc:"同心圆弧层层相叠如海浪，又似鱼鳞。源于中国海水纹，经日本平安时代贵族服饰定型，成为最具代表性的和风纹样，寓意平静与幸福的延续。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let row=6;row>=0;row--){const y=row*20,off=row%2?20:0;
+   for(let x=-20+off;x<160;x+=40){for(const r of[30,22,14])s+=Ci(x,y,r,p[0],`stroke="${r===22?p[2]:p[1]}" stroke-width="3.4"`);s+=Ci(x,y,3,p[1]);}}
+  return s;}},
+{id:"asanoha",name:"麻叶纹",en:"Asanoha · Hemp Leaf",region:"日本",era:"平安时代以来",type:"几何纹",medium:"和服、刺子绣、木细工",tags:["几何","星形","和风","刺绣"],
+ pal:["#f6f2e9","#274156","#b5542f","#7fa3a8"],
+ desc:"六角星芒如麻叶展开。麻生长迅速、生命力强，日本人以此纹祈愿孩子健康成长，常用于婴儿衣物与刺子绣，也是寄木细工的经典图案。",
+ draw:p=>{const hemp=(x,y,r)=>{let s=Poly(regP(x,y,r,6,-90),"none",`stroke="${p[1]}" stroke-width="3.6"`);
+   for(let i=0;i<6;i++){const t=(-90+i*60)*Math.PI/180;s+=St(`M${x} ${y} L${n1(x+r*Math.cos(t))} ${n1(y+r*Math.sin(t))}`,p[1],3.2);}
+   s+=Poly(regP(x,y,r*.5,6,-90),"none",`stroke="${p[2]}" stroke-width="3"`)+Ci(x,y,3.6,p[2]);return s;};
+  return Rr(0,0,120,120,p[0])+hemp(60,60,46)+corners((x,y)=>hemp(x,y,46));}},
+{id:"ichimatsu",name:"市松纹",en:"Ichimatsu Checker",region:"日本",era:"江户时代",type:"几何纹",medium:"和服、陶器、建筑",tags:["格纹","棋盘","和风","简约"],
+ pal:["#f2eee3","#22303c","#b5542f","#8a94a0"],
+ desc:"双色方格交替的棋盘格。因江户时代歌舞伎演员佐野川市松的袴而得名并流行，象征繁荣延续，2020年东京奥运会会徽亦以此为灵感。",
+ draw:p=>Rr(0,0,120,120,p[0])+Rr(0,0,60,60,p[1])+Rr(60,60,60,60,p[1])
+  +Rr(22,22,16,16,p[2])+Rr(82,82,16,16,p[2])+Rr(82,22,16,16,"none",`stroke="${p[3]}" stroke-width="3"`)+Rr(22,82,16,16,"none",`stroke="${p[3]}" stroke-width="3"`)},
+{id:"shippo",name:"七宝纹",en:"Shippō · Seven Treasures",region:"日本",era:"平安时代以来",type:"几何纹",medium:"和服、陶器、漆器",tags:["圆环","佛教","和风","吉祥"],
+ pal:["#f3ead8","#8c2f24","#c9a45d","#2f6b4f"],
+ desc:"圆环相交相连，交叠处形成四瓣花形。名称源于佛教七宝，象征圆满、和谐与人际缘分无尽延伸，是日本吉祥纹样的代表。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);const cs=[[0,0],[60,0],[120,0],[0,60],[60,60],[120,60],[0,120],[60,120],[120,120]];
+  s+=gridAt((x,y)=>Ring(x,y,43,p[1],9),cs)+gridAt((x,y)=>flower(x,y,15,4,p[2],p[3],45),[[30,30],[90,30],[30,90],[90,90]]);
+  return s;}},
+{id:"yagasuri",name:"矢絣纹",en:"Yagasuri · Arrow Feathers",region:"日本",era:"江户时代",type:"几何纹",medium:"和服、袴",tags:["箭羽","条纹","和风","织物"],
+ pal:["#efe7d6","#7a2e3a","#2e5a6b","#c9a45d"],
+ desc:"箭羽形状的纵向锯齿条纹。箭射出不回头，寓意出嫁的女儿一心向前、不回娘家，江户时代起成为女性袴的经典纹样。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let i=0;i<6;i++){const x=i*20,col=i%2?p[2]:p[1];
+   s+=Poly(pts([[x,0],[x+20,0],[x+20,20],[x+10,34],[x,20],[x,40],[x+10,54],[x,68],[x,88],[x+10,102],[x,116],[x,120]]),col);}
+  return s;}},
+{id:"karakusa",name:"唐草纹",en:"Karakusa · Arabesque Vine",region:"日本",era:"奈良时代以来",type:"植物纹",medium:"陶器、漆器、织物",tags:["藤蔓","卷草","和风","陶器"],
+ pal:["#eef0e4","#2f6b4f","#b98a2f","#8c4a6b"],
+ desc:"藤蔓卷曲伸展、叶片相生。「唐草」意为自唐土传来的草纹，经丝绸之路传入日本后融入日常器物，象征生命力与家族繁荣。",
+ draw:p=>Rr(0,0,120,120,p[0])+St(sineD(60,22,120,0),p[1],5,'stroke-linecap="round"')
+  +St(spiralD(30,34,15,1.8,1,1.2),p[1],4.6,'stroke-linecap="round"')+St(spiralD(90,86,15,1.8,-1,4.2),p[1],4.6,'stroke-linecap="round"')
+  +petal(52,66,26,10,-55,p[2])+petal(112,54,26,10,125,p[2])+petal(8,54,22,9,-125,p[3])
+  +flower(60,60,13,5,p[3],p[2])+Ci(0,60,4,p[1])+Ci(120,60,4,p[1])},
+{id:"greekkey",name:"希腊回纹",en:"Greek Key · Meander",region:"希腊·罗马",era:"公元前8世纪以来",type:"几何纹",medium:"陶器、建筑檐饰、马赛克",tags:["回纹","建筑","陶器","边饰"],
+ pal:["#e8ddc4","#26303a","#b5542f","#8a6d3b"],
+ desc:"连续折转的线条如迷宫与河流，以迈安德河命名。古希腊陶器与建筑上无处不在，象征永恒与生命的流动，后传遍整个地中海世界。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(const base of[54,114]){s+=St(`M0 ${base} H120`,p[1],7);
+   for(const ox of[0,60])s+=St(`M${ox+45} ${base} V${base-38} H${ox+15} V${base-18} H${ox+33} V${base-28}`,p[1],7);}
+  s+=St("M0 6 H120 M0 66 H120",p[2],3.4);return s;}},
+{id:"eggdart",name:"蛋镖纹",en:"Egg-and-Dart",region:"希腊·罗马",era:"古典时代",type:"建筑纹",medium:"石雕檐口、柱式装饰",tags:["建筑","石雕","古典","边饰"],
+ pal:["#ddd3ba","#6b5636","#8c3b2a","#f4ecd8"],
+ desc:"蛋形与箭镖形交替排列的建筑边饰，源于古希腊爱奥尼柱式的柱头雕刻。蛋象征生命，镖象征守护，沿用两千余年至今仍见于新古典建筑。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0])+St("M0 8 H120 M0 62 H120 M0 116 H120",p[1],4);
+  for(const y of[35,89])for(let x=15;x<120;x+=30){
+   s+=`<ellipse cx="${x}" cy="${y}" rx="10" ry="16" fill="${p[3]}" stroke="${p[1]}" stroke-width="4"/>`+Ci(x,y,3.4,p[2])
+     +Poly(pts([[x+15,y-15],[x+21,y+13],[x+15,y+6],[x+9,y+13]]),p[2]);}
+  return s;}},
+{id:"guilloche",name:"罗马编织纹",en:"Guilloche",region:"希腊·罗马",era:"罗马帝国时期",type:"几何纹",medium:"马赛克、石雕、金属器",tags:["编织","圆环","马赛克","古典"],
+ pal:["#20262b","#c9a45d","#8fb0c9","#e8ddc4"],
+ desc:"圆环与波浪线交织成辫状的装饰带，罗马马赛克地面的经典边框。后来被用于钱币、证书与钞票防伪雕刻，至今仍是精密雕刻的象征。",
+ draw:p=>Rr(0,0,120,120,p[0])+St(sineD(22,9,60,0),p[2],3.6)+St(sineD(98,9,60,.5),p[2],3.6)
+  +gridAt((x,y)=>Ring(x,y,34,p[1],6)+Ring(x,y,21,p[3],3)+Ci(x,y,4.5,p[2]),[[0,60],[60,60],[120,60]])
+  +gridAt((x,y)=>Poly(diaP(x,y,15,15),p[2]),[[30,60],[90,60]])},
+{id:"romanmosaic",name:"罗马马赛克菱纹",en:"Roman Mosaic Diamonds",region:"希腊·罗马",era:"罗马帝国时期",type:"几何纹",medium:"地面马赛克、墙面镶嵌",tags:["马赛克","菱形","地面","瓷砖"],
+ pal:["#e6dcc3","#8c3b2a","#2e5a6b","#c9a45d"],
+ desc:"以小石块（tesserae）拼成的菱形格地面图案。罗马别墅的地面马赛克以几何纹为主，历经两千年仍色彩鲜明，是古代室内装饰的杰作。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);const cols=[p[1],p[2],p[3],p[2]];
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=15+i*30,y=15+j*30;
+   s+=Poly(diaP(x,y,27,27),cols[(i+j)%4])+Poly(diaP(x,y,13,13),p[0])+Ci(x,y,2.6,cols[(i+j+1)%4]);}
+  return s;}},
+{id:"acanthus",name:"莨苕卷草纹",en:"Acanthus Scroll",region:"希腊·罗马",era:"古典时代",type:"植物纹",medium:"科林斯柱头、石雕、织物",tags:["卷草","建筑","石雕","古典"],
+ pal:["#2e4034","#d9c58a","#b98a6b","#e9e2cf"],
+ desc:"莨苕叶卷曲成涡卷的植物纹，是科林斯柱头的标志。传说源于少女坟前生长的莨苕，象征生命与复苏，贯穿了西方两千年的建筑装饰史。",
+ draw:p=>Rr(0,0,120,120,p[0])+St(sineD(84,15,120,.25),p[1],5,'stroke-linecap="round"')
+  +St(spiralD(32,48,24,2,1,2.2),p[1],6,'stroke-linecap="round"')+St(spiralD(88,48,24,2,-1,0.9),p[1],6,'stroke-linecap="round"')
+  +petal(32,78,34,12,-24,p[2])+petal(88,78,34,12,24,p[2])+petal(60,92,30,11,0,p[3])
+  +Ci(32,48,4,p[2])+Ci(88,48,4,p[2])+Ci(0,84,4,p[1])+Ci(120,84,4,p[1])},
+
+{id:"girih",name:"吉里赫八角星",en:"Girih Eight-Point Star",region:"伊斯兰世界",era:"11世纪以来",type:"几何纹",medium:"瓷砖、砖雕、木格栅",tags:["星形","瓷砖","波斯","建筑"],
+ pal:["#1d3a4a","#e6dcc0","#4a9a94","#c2a15a"],
+ desc:"八角星与十字相嵌的几何镶嵌，是伊斯兰建筑装饰的精髓。工匠以五种吉里赫砖形拼出看似无穷的图案，数学之美与信仰合一。",
+ draw:p=>Rr(0,0,120,120,p[0])+Poly(starP(60,60,42,19,8,-90),p[2],`stroke="${p[1]}" stroke-width="3.5"`)
+  +Poly(starP(60,60,24,11,8,-67.5),p[0],`stroke="${p[3]}" stroke-width="3"`)+Ci(60,60,6,p[3])
+  +corners((x,y)=>Poly(starP(x,y,30,14,8,-90),p[1])+Ci(x,y,4,p[2]))
+  +gridAt((x,y)=>Poly(diaP(x,y,18,18),p[3]),[[60,0],[0,60],[120,60],[60,120]])},
+{id:"zellige",name:"摩洛哥泽利季瓷砖",en:"Zellige Star & Cross",region:"伊斯兰世界",era:"10世纪以来",type:"瓷砖纹",medium:"手工釉面瓷砖、庭院墙面",tags:["瓷砖","摩洛哥","星形","手工"],
+ pal:["#f1ece0","#2a6b6b","#c2a15a","#7a4a3a"],
+ desc:"摩洛哥工匠手工切割釉面陶片拼成的星十字图案，常见于非斯与马拉喀什的庭院。每块陶片略有色差，拼出的几何图案却严整如织。",
+ draw:p=>{const cross=(x,y,s,f)=>Poly(pts([[x-s*.32,y-s],[x+s*.32,y-s],[x+s*.32,y-s*.32],[x+s,y-s*.32],[x+s,y+s*.32],[x+s*.32,y+s*.32],[x+s*.32,y+s],[x-s*.32,y+s],[x-s*.32,y+s*.32],[x-s,y+s*.32],[x-s,y-s*.32],[x-s*.32,y-s*.32]]),f);
+  return Rr(0,0,120,120,p[0])+Poly(starP(60,60,40,18,8,-90),p[1])+Poly(starP(60,60,21,10,8,-90),p[0])+Ci(60,60,6.5,p[2])
+  +corners((x,y)=>cross(x,y,26,p[2]))+gridAt((x,y)=>Rr(x-8,y-8,16,16,p[3],`transform="rotate(45 ${x} ${y})"`),[[60,0],[0,60],[120,60],[60,120]]);}},
+{id:"islimi",name:"伊斯利米藤蔓纹",en:"Islimi Arabesque",region:"伊斯兰世界",era:"9世纪以来",type:"植物纹",medium:"瓷砖、织物、金属器、写本边饰",tags:["藤蔓","阿拉伯式","卷草","优雅"],
+ pal:["#f0e9d8","#3a6b62","#b08d4a","#8c5a6b"],
+ desc:"分叉的藤蔓对称卷曲、叶芽相生，是伊斯兰装饰艺术的灵魂母题。因不描绘偶像，工匠把自然的生命力全部倾注在这无尽生长的线条里。",
+ draw:p=>Rr(0,0,120,120,p[0])+St("M60 122 C60 92 60 78 60 58",p[1],5,'stroke-linecap="round"')
+  +St(spiralD(36,44,21,1.9,1,2.4),p[1],5,'stroke-linecap="round"')+St(spiralD(84,44,21,1.9,-1,0.7),p[1],5,'stroke-linecap="round"')
+  +St("M60 84 C44 78 34 66 33 52 M60 84 C76 78 86 66 87 52",p[1],4.4,'stroke-linecap="round"')
+  +petal(60,58,34,12,0,p[3])+petal(24,96,26,10,-52,p[2])+petal(96,96,26,10,52,p[2])
+  +corners((x,y)=>flower(x,y,15,6,p[2],p[1]))+Ci(60,112,4,p[3])},
+{id:"boteh",name:"火苗纹（佩斯利）",en:"Boteh · Paisley",region:"伊斯兰世界",era:"萨珊王朝以来",type:"植物纹",medium:"披肩、织锦、地毯",tags:["波斯","披肩","泪滴","织物"],
+ pal:["#5e2a3a","#e6d3a8","#4a7a8c","#c98a4a"],
+ desc:"弯尖的泪滴形源于波斯的柏树与火焰象征，经克什米尔披肩传到苏格兰佩斯利镇而得名。从萨珊王朝到维多利亚时代，风靡了上千年。",
+ draw:p=>Rr(0,0,120,120,p[0])+boteh(32,36,.92,-18,p[1],p[2])+boteh(90,88,.92,162,p[1],p[3])
+  +boteh(92,30,.58,24,p[3],p[0])+boteh(28,92,.58,-156,p[2],p[0])
+  +gridAt((x,y)=>Ci(x,y,3,p[1]),[[60,60],[0,0],[120,0],[0,120],[120,120],[60,6],[6,60],[114,60],[60,114]])},
+{id:"cini",name:"奥斯曼郁金香瓷砖",en:"İznik Tulip Tile",region:"伊斯兰世界",era:"16世纪",type:"瓷砖纹",medium:"伊兹尼克瓷砖、清真寺墙面",tags:["瓷砖","郁金香","土耳其","花卉"],
+ pal:["#f4f1e8","#33587a","#a64a3e","#4a7a5e"],
+ desc:"伊兹尼克窑烧制的釉下彩瓷砖，郁金香、康乃馨与 saz 叶在钴蓝与土耳其玉色间绽放。16世纪奥斯曼帝国以此装饰清真寺，至今仍是瓷砖艺术的巅峰。",
+ draw:p=>Rr(0,0,120,120,p[0])+tulip(60,58,1.15,p[2],p[1],p[3])
+  +corners((x,y)=>tulip(x,y,.62,p[1],p[2],p[3]))
+  +gridAt((x,y)=>flower(x,y,11,6,p[1],p[2]),[[60,6],[6,60],[114,60],[60,114]])},
+{id:"muqarnas",name:"星格镶嵌纹",en:"Star Lattice Inlay",region:"伊斯兰世界",era:"中世纪",type:"建筑纹",medium:"大理石镶嵌、木格栅、穹顶",tags:["星形","镶嵌","建筑","格栅"],
+ pal:["#2c2838","#c2a15a","#7a6a9a","#e6dcc0"],
+ desc:"八角星轮廓彼此咬合的镶嵌格纹，常见于安达卢斯与马穆鲁克建筑的大理石镶嵌和木作格栅，光影之下如星辰密布。",
+ draw:p=>{const star=(x,y)=>Poly(starP(x,y,34,15,8,-90),"none",`stroke="${p[1]}" stroke-width="4"`)+Ci(x,y,4,p[2]);
+  return Rr(0,0,120,120,p[0])+gridAt(star,[[30,30],[90,30],[30,90],[90,90]])
+  +gridAt((x,y)=>Poly(diaP(x,y,20,20),p[2])+Ci(x,y,3,p[3]),[[60,0],[0,60],[60,60],[120,60],[60,120]]);}},
+{id:"jaali",name:"贾利镂空窗棂",en:"Jaali Lattice Screen",region:"印度·东南亚",era:"莫卧儿时期",type:"建筑纹",medium:"大理石、砂岩镂空屏风",tags:["窗棂","镂空","建筑","八边形"],
+ pal:["#efe3cc","#8a6a44","#a65a44","#5e7a5e"],
+ desc:"印度与莫卧儿建筑的镂空石屏，八边形与方形相嵌，既通风遮阳又投下斑驳光影。泰姬陵的白色大理石贾利是其最著名的例子。",
+ draw:p=>{const oct=(x,y)=>Poly(regP(x,y,27,8,-67.5),"none",`stroke="${p[1]}" stroke-width="6"`)+Poly(regP(x,y,14,8,-67.5),"none",`stroke="${p[2]}" stroke-width="3.4"`)+Ci(x,y,3.4,p[3]);
+  return Rr(0,0,120,120,p[0])+gridAt(oct,[[30,30],[90,30],[30,90],[90,90]])
+  +gridAt((x,y)=>Poly(diaP(x,y,19,19),p[3]),[[60,0],[0,60],[60,60],[120,60],[60,120]]);}},
+{id:"lotusindia",name:"印度莲花格",en:"Lotus in Diamond Lattice",region:"印度·东南亚",era:"古代以来",type:"植物纹",medium:"石雕、织物、壁画",tags:["莲花","印度","菱形","神圣"],
+ pal:["#f3e4c8","#9a4a5e","#3f6b4f","#c98a4a"],
+ desc:"莲花是印度最古老的神圣花卉，象征纯洁与觉悟。菱形格中盛开的莲花常见于寺庙石雕与织物，是南亚装饰艺术的母题源泉。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let k=-120;k<=240;k+=60){s+=St(`M${k} 0 L${k+120} 120`,p[2],3)+St(`M${k} 120 L${k+120} 0`,p[2],3);}
+  return s+lotus(60,56,1.05,p[1],p[3])+corners((x,y)=>lotus(x,y,.6,p[1],p[3]));}},
+{id:"bandhani",name:"班达尼扎染点纹",en:"Bandhani Tie-Dye Dots",region:"印度·东南亚",era:"古代以来",type:"织物纹",medium:"扎染纱丽、头巾",tags:["扎染","圆点","织物","印度"],
+ pal:["#7a2e44","#f2e4c8","#d9a44a","#4a1e2e"],
+ desc:"以数千个小结扎染出的点阵图案，古吉拉特与拉贾斯坦妇女的手工绝活。点阵围成菱形与花形，象征星辰与丰饶。",
+ draw:p=>{const cluster=(x,y)=>{let s=Ci(x,y,3.6,p[2]);for(let i=0;i<8;i++){const t=i*Math.PI/4;s+=Ci(n1(x+15*Math.cos(t)),n1(y+15*Math.sin(t)),3,p[1]);}
+   for(let i=0;i<4;i++){const t=i*Math.PI/2+Math.PI/4;s+=Ci(n1(x+27*Math.cos(t)),n1(y+27*Math.sin(t)),2.6,p[1]);}return s;};
+  return Rr(0,0,120,120,p[0])+cluster(60,60)+corners(cluster)
+  +gridAt((x,y)=>Ci(x,y,2.8,p[2]),[[60,0],[0,60],[120,60],[60,120]]);}},
+{id:"kanok",name:"泰国火焰纹",en:"Lai Kanok Flame Motif",region:"印度·东南亚",era:"素可泰时期以来",type:"植物纹",medium:"寺庙壁画、金饰、木雕",tags:["火焰","泰国","卷曲","寺庙"],
+ pal:["#3a2a26","#d9a84a","#b05a3a","#f0dfb8"],
+ desc:"形似火焰又似初生嫩叶的卷曲纹样，是泰国传统艺术「莱卡诺」的核心母题，遍布寺庙山墙、金饰与壁画，象征生命的跃动。",
+ draw:p=>Rr(0,0,120,120,p[0])+gridAt((x,y)=>flame(x,y,.95,-14,p[1],p[2]),[[30,34],[90,34]])
+  +gridAt((x,y)=>flame(x,y,.95,166,p[2],p[1]),[[60,92],[0,92],[120,92]])
+  +gridAt((x,y)=>Ci(x,y,3,p[3]),[[60,18],[0,60],[120,60],[60,112],[30,66],[90,66]])},
+{id:"kawung",name:"蜡染卡翁纹",en:"Batik Kawung",region:"印度·东南亚",era:"爪哇古代宫廷",type:"织物纹",medium:"蜡染布（巴迪克）",tags:["蜡染","印尼","花瓣","织物"],
+ pal:["#3e2f26","#e8dcc0","#b08d4a","#8c6a4a"],
+ desc:"四片花瓣交叠如棕榈果切面，是爪哇宫廷蜡染最古老的纹样之一，象征纯洁与宇宙的平衡，曾只许王室穿着。",
+ draw:p=>{const kaw=(x,y)=>{let s="";for(const a of[45,135,225,315])s+=`<ellipse cx="${x}" cy="${y-17}" rx="15" ry="24" fill="none" stroke="${p[1]}" stroke-width="4.5" transform="rotate(${a} ${x} ${y})"/>`;
+   return s+Poly(diaP(x,y,17,17),p[2])+Ci(x,y,3,p[0]);};
+  return Rr(0,0,120,120,p[0])+gridAt(kaw,[[30,30],[90,30],[30,90],[90,90]])+Ci(60,60,4,p[3]);}},
+{id:"parang",name:"蜡染帕朗纹",en:"Batik Parang",region:"印度·东南亚",era:"爪哇宫廷",type:"织物纹",medium:"蜡染布（巴迪克）",tags:["蜡染","斜纹","印尼","织物"],
+ pal:["#2e2620","#e8dcc0","#b08d4a","#7a5a44"],
+ desc:"斜向排列的 S 形波浪如海浪与刀刃（parang 意为砍刀），象征力量与永不退却。爪哇苏丹宫廷的禁纹，斜纹越大地位越高。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);for(let k=-160;k<=160;k+=40){
+   s+=St(`M${k} 132 C${k+34} 92 ${k+52} 62 ${k+86} 28 L${k+118} -12`,p[1],15,'stroke-linecap="round"');
+   s+=St(`M${k+20} 132 C${k+54} 92 ${k+72} 62 ${k+106} 28`,p[2],3.4,'stroke-linecap="round" stroke-dasharray="0.1 13"');}
+  return s;}},
+{id:"kente",name:"肯特布条纹",en:"Kente Cloth Stripes",region:"非洲",era:"17世纪以来",type:"织物纹",medium:"手工窄幅织布",tags:["织物","加纳","条纹","阿散蒂"],
+ pal:["#e8dcc0","#3f6b4f","#a64a3e","#2e3a4a"],
+ desc:"加纳阿散蒂人的手工织布，窄条织带拼缝成整幅，每种颜色与图案都有名字与寓意——金色为王权，绿色为丰饶。曾是国王专属的礼服面料。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);const rows=[[0,26,p[1]],[26,20,p[2]],[46,28,p[3]],[74,20,p[1]],[94,26,p[2]]];
+  for(const r of rows)s+=Rr(0,r[0],120,r[1],r[2]);
+  s+=gridAt((x,y)=>Poly(diaP(x,y,20,20),p[0])+Ci(x,y,3,p[3]),[[20,13],[60,13],[100,13],[40,107],[80,107]]);
+  s+=gridAt((x,y)=>Poly(pts([[x-11,y+8],[x,y-9],[x+11,y+8]]),p[0]),[[20,60],[60,60],[100,60]]);
+  for(let x=10;x<120;x+=20)s+=Ci(x,36,3.4,p[0])+Ci(x,84,3.4,p[0]);
+  return s;}},
+{id:"bogolan",name:"马里泥染布纹",en:"Bogolan Mud Cloth",region:"非洲",era:"古代以来",type:"织物纹",medium:"发酵泥浆染棉布",tags:["泥染","马里","符号","织物"],
+ pal:["#33261e","#e8dcc0","#b06a44","#8a6d4a"],
+ desc:"巴马纳人以发酵泥浆在棉布上绘出的符号纹样，每种符号记录着历史、神话与身份。泥染布是西非最具辨识度的纺织艺术。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);
+  s+=St("M0 24 L15 10 L30 24 L45 10 L60 24 L75 10 L90 24 L105 10 L120 24",p[1],4.5);
+  s+=St("M0 96 L15 110 L30 96 L45 110 L60 96 L75 110 L90 96 L105 110 L120 96",p[1],4.5);
+  s+=gridAt((x,y)=>St(`M${x-9} ${y} H${x+9} M${x} ${y-9} V${y+9}`,p[2],4.5),[[20,52],[60,52],[100,52]]);
+  s+=gridAt((x,y)=>Ci(x,y,3.6,p[1]),[[40,52],[80,52],[20,76],[60,76],[100,76]]);
+  s+=gridAt((x,y)=>Poly(diaP(x,y,16,16),"none",`stroke="${p[3]}" stroke-width="3.6"`),[[40,76],[80,76]]);
+  return s;}},
+{id:"ndebele",name:"恩德贝莱几何纹",en:"Ndebele Geometric Painting",region:"非洲",era:"19世纪以来",type:"建筑纹",medium:"住宅墙面彩绘",tags:["墙绘","南非","几何","建筑"],
+ pal:["#f2eee4","#2b2b2b","#3a8a94","#d9a84a"],
+ desc:"南非恩德贝莱妇女在住宅外墙绘制的几何彩绘，黑线勾边、色块分明。图案代代相传，既是家族身份的标记，也是露天美术馆。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);
+  s+=Poly(pts([[0,120],[30,58],[60,120]]),p[2])+Poly(pts([[60,120],[90,58],[120,120]]),p[3])
+   +Poly(pts([[30,58],[60,120],[90,58],[60,34]]),p[1])
+   +Poly(diaP(60,34,44,40),p[0])+Poly(diaP(60,34,26,24),p[2])+Ci(60,34,4,p[1])
+   +St("M0 58 H30 M90 58 H120 M0 14 H120",p[1],5)
+   +gridAt((x,y)=>Poly(pts([[x-12,y+9],[x,y-10],[x+12,y+9]]),p[1]),[[20,14],[60,14],[100,14]]);
+  return s;}},
+{id:"kuba",name:"库巴布纹",en:"Kuba Cloth Geometry",region:"非洲",era:"古代以来",type:"织物纹",medium:"棕榈纤维绒绣布",tags:["织物","刚果","迷宫","绒绣"],
+ pal:["#d9bd8f","#3e2f26","#9a5a3a","#f0e2c4"],
+ desc:"刚果库巴王国的棕榈纤维布，以绒绣堆出迷宫般的折线几何。图案的微妙不对称被视为美与生命力的体现，是非洲纺织艺术的代表。",
+ draw:p=>Rr(0,0,120,120,p[0])
+  +St("M0 30 H42 V72 H82 V30 H120",p[1],8)+St("M0 92 H30 V52 H64 V92 H120",p[2],8)
+  +St("M30 0 V30 M90 92 V120 M60 52 V30",p[1],8)
+  +gridAt((x,y)=>Ci(x,y,3.6,p[3]),[[42,30],[82,72],[30,92],[64,52]])},
+{id:"celtic",name:"凯尔特结纹",en:"Celtic Knotwork",region:"凯尔特·欧洲",era:"7世纪以来",type:"几何纹",medium:"写本插图、石刻、金属器",tags:["编织","爱尔兰","写本","无尽"],
+ pal:["#22382c","#c2a15a","#7a9a6b","#e8dcc0"],
+ desc:"线条上下穿插、首尾相连而无起止，象征永恒与灵魂的旅程。《凯尔斯书》等中世纪写本将编织纹推向极致，一页之内藏有千结。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);
+  for(let k=-120;k<=240;k+=40)s+=St(`M${k} -6 L${k+132} 126`,p[1],11);
+  for(let k=-120;k<=240;k+=40)s+=St(`M${k} 126 L${k+132} -6`,p[2],11,'stroke-dasharray="21.2 21.2"');
+  s+=gridAt((x,y)=>Poly(diaP(x,y,15,15),p[0])+Ci(x,y,3,p[3]),[[20,20],[60,20],[100,20],[20,60],[60,60],[100,60],[20,100],[60,100],[100,100]]);
+  return s;}},
+{id:"gothic",name:"哥特四叶纹",en:"Gothic Quatrefoil",region:"凯尔特·欧洲",era:"12世纪以来",type:"建筑纹",medium:"教堂窗棂、石雕屏风",tags:["建筑","教堂","四叶","石雕"],
+ pal:["#2e3240","#d8c690","#8c5a6b","#7a9aaa"],
+ desc:"四片圆瓣组成的窗棂图案，是哥特式教堂花窗与石屏风的基本单元。光线透过四叶洒入中殿，几何与信仰在此相遇。",
+ draw:p=>Rr(0,0,120,120,p[0])+Ring(60,60,47,p[1],4.5)+qfoil(60,60,38,p[2])+qfoil(60,60,24,p[0])+Ci(60,60,7,p[1])
+  +corners((x,y)=>qfoil(x,y,34,p[3])+Ci(x,y,5,p[1]))
+  +gridAt((x,y)=>Poly(diaP(x,y,15,15),p[1]),[[60,0],[0,60],[120,60],[60,120]])},
+{id:"fleur",name:"鸢尾花纹",en:"Fleur-de-lis",region:"凯尔特·欧洲",era:"12世纪以来",type:"植物纹",medium:"纹章、织物、建筑",tags:["法国","纹章","花卉","王室"],
+ pal:["#2a3e63","#d9b95e","#f0e6cc","#8aa4c4"],
+ desc:"风格化的鸢尾（或百合）是法国王室的纹章，象征纯洁与光明。中世纪织物上金色鸢尾遍布深蓝底，数百年间成为欧洲最知名的花卉符号。",
+ draw:p=>Rr(0,0,120,120,p[0])+fleur(60,62,1.05,p[1],p[2])
+  +corners((x,y)=>fleur(x,y,.58,p[3],p[1]))
+  +gridAt((x,y)=>Ci(x,y,3.2,p[2]),[[60,8],[8,60],[112,60],[60,112]])},
+{id:"azulejo",name:"葡萄牙蓝瓷砖",en:"Azulejo Tile",region:"凯尔特·欧洲",era:"16世纪以来",type:"瓷砖纹",medium:"釉面陶砖、建筑外墙",tags:["瓷砖","葡萄牙","青花","建筑"],
+ pal:["#f6f3ec","#33587a","#8aaec4","#c2a15a"],
+ desc:"葡萄牙的蓝白釉面瓷砖，四块拼成完整图案，铺满教堂、宫殿与民居外墙。源于摩尔人的瓷砖传统，融入了中国青花的蓝。",
+ draw:p=>Rr(0,0,120,120,p[0])+Rr(7,7,106,106,"none",`stroke="${p[1]}" stroke-width="3"`)
+  +corners((x,y)=>flower(x,y,26,8,p[2],p[1])+Ring(x,y,33,p[1],3))
+  +Poly(diaP(60,60,56,56),"none",`stroke="${p[1]}" stroke-width="3.4"`)
+  +flower(60,60,22,8,p[1],p[3])
+  +gridAt((x,y)=>Ci(x,y,3.4,p[1]),[[60,16],[16,60],[104,60],[60,104]])},
+{id:"damask",name:"锦缎纹",en:"Damask Palmette",region:"凯尔特·欧洲",era:"中世纪以来",type:"织物纹",medium:"提花丝织物、壁纸",tags:["织物","提花","优雅","对称"],
+ pal:["#4a2e3e","#c4a0ae","#8c6474","#e8d5de"],
+ desc:"以大马士革命名的提花织纹，棕榈叶与花卉左右对称、色调相近，靠光泽的明暗显现图案。数百年来是宫廷与贵族室内装饰的代名词。",
+ draw:p=>Rr(0,0,120,120,p[0])
+  +petal(60,66,46,17,0,p[1])+petal(60,66,36,14,-42,p[2])+petal(60,66,36,14,42,p[2])
+  +petal(60,58,34,14,180,p[2])+petal(60,58,26,11,138,p[1])+petal(60,58,26,11,-138,p[1])
+  +Ci(60,62,7,p[3])+St(spiralD(28,88,13,1.6,1,2),p[1],4,'stroke-linecap="round"')+St(spiralD(92,88,13,1.6,-1,1.1),p[1],4,'stroke-linecap="round"')
+  +corners((x,y)=>flower(x,y,17,8,p[2],p[3]))},
+{id:"byzantine",name:"拜占庭金地纹",en:"Byzantine Gold Mosaic",region:"凯尔特·欧洲",era:"6世纪以来",type:"建筑纹",medium:"金箔马赛克、教堂穹顶",tags:["马赛克","金色","教堂","十字"],
+ pal:["#c2a15a","#2a4a5e","#8c4a3a","#f0e2c4"],
+ desc:"金箔玻璃马赛克铺成的底色上，十字与圆环交替。拜占庭工匠以金地象征天国之光，拉文纳与君士坦丁堡的教堂至今仍熠熠生辉。",
+ draw:p=>Rr(0,0,120,120,p[0])+Ring(60,60,40,p[1],6)+Ring(60,60,29,p[3],3)
+  +St("M60 36 V84 M40 54 H80",p[2],9)
+  +corners((x,y)=>Ring(x,y,30,p[1],6)+Ci(x,y,5,p[2]))
+  +gridAt((x,y)=>Poly(diaP(x,y,14,14),p[1]),[[60,0],[0,60],[120,60],[60,120]])},
+{id:"greca",name:"阿兹特克阶梯回纹",en:"Xicalcoliuhqui · Stepped Fret",region:"美洲",era:"前哥伦布时期",type:"几何纹",medium:"石雕、陶器、织物",tags:["阶梯","墨西哥","石雕","古代"],
+ pal:["#e8ddc4","#9a4a34","#3a6b6b","#3e2f26"],
+ desc:"阶梯状的回旋纹（greca）遍布墨西哥古代建筑，从米特拉的石雕墙到阿兹特克陶器。阶梯象征通往神灵的攀登与水的流动。",
+ draw:p=>{const unit=(x,y,col)=>`<g transform="translate(${x} ${y})">${St("M6 54 H54 V14 L44 14 L44 24 L34 24 L34 34 H20 V44",col,7)}</g>`;
+  return Rr(0,0,120,120,p[0])+unit(0,0,p[1])+unit(60,0,p[2])+unit(0,60,p[2])+unit(60,60,p[1])
+  +gridAt((x,y)=>Ci(x,y,3,p[3]),[[60,60],[0,0],[120,120]]);}},
+{id:"chakana",name:"安第斯阶梯十字",en:"Chakana · Andean Cross",region:"美洲",era:"前印加时期",type:"符号纹",medium:"石雕、织物、陶器",tags:["十字","印加","阶梯","神圣"],
+ pal:["#e9dfc8","#9a4a34","#3a6b6b","#d9a44a"],
+ desc:"三级阶梯组成的十字是安第斯文明的宇宙图式，代表天、地、地下三界与南十字星座。早于印加帝国数千年，至今仍是安第斯文化的核心符号。",
+ draw:p=>Rr(0,0,120,120,p[0])+steppedCross(60,60,44,p[1])+steppedCross(60,60,30,p[2])+steppedCross(60,60,17,p[3])+Ci(60,60,5,p[0])
+  +corners((x,y)=>steppedCross(x,y,26,p[2])+Ci(x,y,3.4,p[0]))},
+{id:"navajo",name:"纳瓦霍织纹",en:"Navajo Weaving Diamonds",region:"美洲",era:"19世纪以来",type:"织物纹",medium:"羊毛毯织物",tags:["织物","菱形","毯子","北美"],
+ pal:["#efe6d0","#9a4a34","#4a7a8c","#33261e"],
+ desc:"纳瓦霍织工在立式织机上织出的阶梯菱形与条纹，图案源于对世界的理解——山峦、闪电与彩虹。每一张毯子都是独一无二的织物绘画。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0])+Rr(0,0,120,14,p[3])+Rr(0,106,120,14,p[3])+Rr(0,20,120,5,p[1])+Rr(0,95,120,5,p[1]);
+  const sd=(x,y,r,col)=>Poly(pts([[x,y-r],[x+r*.45,y-r*.45],[x+r*.45,y-r*.2],[x+r,y],[x+r*.45,y+r*.2],[x+r*.45,y+r*.45],[x,y+r],[x-r*.45,y+r*.45],[x-r*.45,y+r*.2],[x-r,y],[x-r*.45,y-r*.2],[x-r*.45,y-r*.45]]),col);
+  s+=sd(60,60,34,p[1])+sd(60,60,22,p[0])+sd(60,60,12,p[2])
+   +sd(0,60,22,p[2])+sd(120,60,22,p[2])
+   +St("M0 36 L15 28 L30 36 L45 28 L60 36 L75 28 L90 36 L105 28 L120 36",p[3],4)
+   +St("M0 84 L15 92 L30 84 L45 92 L60 84 L75 92 L90 84 L105 92 L120 84",p[3],4);
+  return s;}},
+{id:"tocapu",name:"印加托卡普方格",en:"Inca Tocapu Squares",region:"美洲",era:"15–16世纪",type:"符号纹",medium:"王室织物（库姆比）",tags:["方格","印加","织物","符号"],
+ pal:["#e8ddc4","#9a4a34","#3a6b6b","#d9a44a"],
+ desc:"印加王室织物上的方格符号阵列，每个方格内的几何记号可能记录着身份与历史，如同织在布上的文字系统，至今仍未被完全破译。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);const cols=[p[1],p[2],p[3]];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=i*40,y=j*40,c=cols[(i+j)%3];
+   s+=Rr(x+2,y+2,36,36,(i+j)%2?p[0]:c);
+   const cx=x+20,cy=y+20,ink=(i+j)%2?c:p[0];
+   if((i+j)%3===0)s+=Poly(diaP(cx,cy,20,20),ink)+Ci(cx,cy,3,(i+j)%2?p[0]:c);
+   else if((i+j)%3===1)s+=St(`M${cx-9} ${cy} H${cx+9} M${cx} ${cy-9} V${cy+9}`,ink,5);
+   else s+=gridAt((dx,dy)=>Ci(cx+dx,cy+dy,3.2,ink),[[-8,-8],[8,-8],[-8,8],[8,8],[0,0]]);}
+  return s;}},
+{id:"baoxiang",name:"宝相花纹",en:"Baoxiang Flower",region:"中国",era:"隋唐",type:"植物纹",medium:"织锦、石窟壁画、铜镜",tags:["花卉","唐代","织锦","富贵"],
+ pal:["#5e3a44","#e6cfa8","#b06a7a","#7a9a7e"],
+ desc:"融合莲花、牡丹与忍冬的理想之花，隋唐时期随佛教艺术盛行，层层花瓣对称绽放，象征庄严与富贵，是唐代织锦与敦煌壁画的标志。",
+ draw:p=>{let s=Rr(0,0,120,120,p[0]);
+  for(let i=0;i<8;i++)s+=petal(60,60,44,15,i*45,p[2]);
+  for(let i=0;i<8;i++)s+=petal(60,60,33,12,22.5+i*45,p[1]);
+  for(let i=0;i<8;i++)s+=petal(60,60,21,9,i*45,p[3]);
+  s+=Ci(60,60,8,p[1])+Ci(60,60,3.6,p[2])+corners((x,y)=>flower(x,y,19,8,p[1],p[2]));
+  return s;}},
+{id:"fengniao",name:"凤鸟纹",en:"Phoenix Bird",region:"中国",era:"商周以来",type:"动物纹",medium:"青铜器、织锦、瓷器",tags:["凤凰","鸟","吉祥","古代"],
+ pal:["#2e3e3a","#e0cfa0","#b06a4a","#7aa49a"],
+ desc:"凤为百鸟之王，象征祥瑞与高洁。自商周青铜器上的凤鸟纹起，历经汉唐的华美演变，成为中国装饰中最优雅的动物母题。",
+ draw:p=>Rr(0,0,120,120,p[0])+bird(42,58,1.05,1,p[1],p[2],p[3],p[0])+bird(92,66,.72,-1,p[3],p[1],p[2],p[0])
+  +St(spiralD(18,24,12,1.6,1,1),p[2],4,'stroke-linecap="round"')+St(spiralD(104,102,12,1.6,-1,3.4),p[2],4,'stroke-linecap="round"')
+  +flower(98,26,12,6,p[2],p[1])+flower(20,100,11,6,p[1],p[2])},
+{id:"dielianhua",name:"蝶恋花纹",en:"Butterfly & Flower",region:"中国",era:"宋代以来",type:"动物纹",medium:"瓷器、刺绣、织物",tags:["蝴蝶","花卉","刺绣","爱情"],
+ pal:["#f2ead8","#8c5a7a","#c98a6b","#5e7a5e"],
+ desc:"蝴蝶绕花飞舞，取词牌「蝶恋花」之意，象征爱情与美好生活。宋代瓷器与明清刺绣中极受欢迎，是最具生活气息的吉祥纹样之一。",
+ draw:p=>Rr(0,0,120,120,p[0])+butterfly(40,42,1.05,p[1],p[2],p[3])+butterfly(90,88,.8,p[2],p[1],p[3])
+  +flower(88,34,17,7,p[2],p[1])+flower(28,92,15,7,p[1],p[2])
+  +St(spiralD(64,64,13,1.5,1,2.6),p[3],3.6,'stroke-linecap="round"')+petal(64,78,22,8,140,p[3])+petal(64,78,22,8,-140,p[3])},
+{id:"mudan",name:"牡丹卷草纹",en:"Peony Scroll",region:"中国",era:"唐代以来",type:"植物纹",medium:"瓷器、织锦、漆器",tags:["牡丹","花卉","富贵","卷草"],
+ pal:["#f0e8d8","#a65a6e","#c98a9a","#5e7a5e"],
+ desc:"牡丹为花中之王，象征富贵荣华。唐代以来牡丹纹与卷草相配，遍布瓷器、织锦与建筑，所谓「唯有牡丹真国色」。",
+ draw:p=>{const peony=(x,y,r)=>{let s="";for(let i=0;i<8;i++)s+=petal(x,y,r,r*.5,i*45,p[2]);
+   for(let i=0;i<6;i++)s+=petal(x,y,r*.66,r*.4,30+i*60,p[1]);
+   return s+Ci(x,y,r*.2,p[0])+gridAt((dx,dy)=>Ci(x+dx,y+dy,1.9,p[1]),[[-4,0],[4,0],[0,-4],[0,4]]);};
+  return Rr(0,0,120,120,p[0])+St(sineD(96,12,120,0),p[3],4.6,'stroke-linecap="round"')
+  +peony(38,44,34)+peony(94,74,24)+petal(74,34,26,10,52,p[3])+petal(16,84,24,9,-120,p[3])
+  +Ci(0,96,3.6,p[3])+Ci(120,96,3.6,p[3]);}},
+{id:"sakura",name:"樱花纹",en:"Sakura Cherry Blossom",region:"日本",era:"平安时代以来",type:"植物纹",medium:"和服、陶器、漆器",tags:["樱花","和风","花卉","春天"],
+ pal:["#f6f0e8","#d9a0ae","#b06a7e","#7a8a6b"],
+ desc:"五瓣樱花是日本的国民花卉，象征生命的绚烂与无常。平安时代贵族以樱为美，樱花纹成为和服与器物上最温柔的春日符号。",
+ draw:p=>{const sak=(x,y,r,rot)=>{let s="";for(let i=0;i<5;i++)s+=petal(x,y,r,r*.52,rot+i*72,p[1]);
+   s+=Ci(x,y,r*.16,p[0]);for(let i=0;i<5;i++){const t=(rot+36+i*72)*Math.PI/180;s+=Ci(n1(x+r*.3*Math.cos(t)),n1(y+r*.3*Math.sin(t)),2,p[2]);}return s;};
+  return Rr(0,0,120,120,p[0])+sak(38,40,30,10)+sak(92,86,24,40)+sak(96,26,15,0)+sak(22,96,16,24)
+  +petal(70,58,20,7,120,p[3])+petal(52,74,18,7,-60,p[3]);}},
+{id:"tsuru",name:"鹤纹",en:"Tsuru Crane",region:"日本",era:"平安时代以来",type:"动物纹",medium:"和服、家纹、陶器",tags:["鹤","长寿","和风","鸟"],
+ pal:["#f2eee2","#3a4450","#b04a44","#c2a15a"],
+ desc:"鹤在日本象征长寿与吉祥，「鹤千年」之说深入人心。展翅的鹤纹常见于婚礼和服与家纹，姿态舒展优雅。",
+ draw:p=>Rr(0,0,120,120,p[0])+crane(58,58,1.1,p[1],p[2],p[3])+crane(102,100,.62,p[3],p[2],p[1])
+  +St(spiralD(20,22,11,1.5,1,1.4),p[3],3.6,'stroke-linecap="round"')+Ci(104,22,4,p[2])+Ci(18,102,3.4,p[2])},
+{id:"palmette",name:"希腊棕榈叶纹",en:"Greek Palmette",region:"希腊·罗马",era:"公元前6世纪以来",type:"植物纹",medium:"陶器、建筑檐饰",tags:["棕榈","古典","陶器","扇形"],
+ pal:["#2e2a26","#d8c690","#b06a4a","#8aa48a"],
+ desc:"扇形展开的棕榈叶源于近东，经希腊陶器画家定型，与忍冬纹相配成为古典装饰的基本语汇，象征生命与胜利。",
+ draw:p=>{const palm=(x,y,s)=>{let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+   for(const a of[-66,-44,-22,0,22,44,66])g+=petal(0,16,44,9,a,a===0?p[2]:p[1]);
+   g+=St(spiralD(-20,22,11,1.7,1,2.8),p[1],4.4,'stroke-linecap="round"')+St(spiralD(20,22,11,1.7,-1,0.3),p[1],4.4,'stroke-linecap="round"')+Ci(0,18,4.4,p[2])+"</g>";return g;};
+  return Rr(0,0,120,120,p[0])+palm(60,44,1)+palm(0,104,.72)+palm(120,104,.72)+Ci(60,108,3.6,p[3]);}},
+{id:"egyptlotus",name:"埃及莲花纸莎草纹",en:"Egyptian Lotus & Papyrus",region:"埃及·地中海",era:"古埃及新王国",type:"植物纹",medium:"神庙壁画、陶器、首饰",tags:["莲花","埃及","尼罗河","古代"],
+ pal:["#efe4c8","#3a6b7a","#b08d4a","#7a9a6b"],
+ desc:"尼罗河的莲花与纸莎草是古埃及的生命象征，分别代表上、下埃及。扇形花冠与弯垂的花苞交替排列，装饰神庙与陵墓三千年。",
+ draw:p=>{const lot=(x,y,s)=>{let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+   for(const a of[-48,-24,0,24,48])g+=petal(0,6,40,10,a,a===0?p[2]:p[1]);
+   g+=St("M0 8 V44",p[3],5)+petal(0,40,24,8,-130,p[3])+petal(0,40,24,8,130,p[3])+"</g>";return g;};
+  return Rr(0,0,120,120,p[0])+lot(30,42,1)+lot(90,42,1)+lot(60,102,.78)+lot(0,102,.6)+lot(120,102,.6);}},
+{id:"scarab",name:"圣甲虫纹",en:"Scarab Beetle",region:"埃及·地中海",era:"古埃及",type:"动物纹",medium:"护身符、印章、首饰",tags:["埃及","甲虫","太阳","护身符"],
+ pal:["#2a3440","#c2a15a","#4a8a94","#e6dcc0"],
+ desc:"圣甲虫推动太阳东升，是古埃及复活与永生的象征。甲虫护身符佩戴了三千年，展开的双翼托起日轮，至今仍是埃及艺术的标志。",
+ draw:p=>Rr(0,0,120,120,p[0])+scarab(60,62,1.15,p)+corners((x,y)=>scarab(x,y,.6,p))},
+{id:"peacock",name:"孔雀羽纹",en:"Peacock Feather Eye",region:"印度·东南亚",era:"古代以来",type:"动物纹",medium:"织物、壁画、建筑",tags:["孔雀","羽毛","印度","华丽"],
+ pal:["#24382e","#c2a15a","#3a8a94","#7a9a5e"],
+ desc:"孔雀是印度的国鸟，羽眼如宝石般层层嵌套。孔雀纹遍布印度织物、壁画与宫殿，象征美、吉祥与雨季的丰饶。",
+ draw:p=>{const eye=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${petal(0,26,52,17,0,p[3])}${petal(0,20,40,13,0,p[1])}${petal(0,14,29,9.5,0,p[2])}${Ci(0,-6,5.5,p[1])}</g>`;
+  return Rr(0,0,120,120,p[0])+eye(30,52,1)+eye(90,52,1)+eye(60,104,.92)+eye(0,104,.8)+eye(120,104,.8);}},
+{id:"persianbird",name:"波斯花鸟纹",en:"Persian Bird & Blossom",region:"伊斯兰世界",era:"萨法维王朝",type:"动物纹",medium:"地毯、瓷砖、细密画",tags:["花鸟","波斯","地毯","优雅"],
+ pal:["#f0e8d8","#4a6b7a","#b06a5e","#7a9a6b"],
+ desc:"栖于花枝的小鸟是波斯地毯与瓷砖的经典题材，细密画般的线条描绘天堂花园。花鸟相依，象征灵魂与自然的和谐。",
+ draw:p=>Rr(0,0,120,120,p[0])+St("M-4 92 C34 78 74 84 124 64",p[3],5,'stroke-linecap="round"')
+  +bird(52,58,1,1,p[1],p[2],p[3],p[0])+bird(98,96,.66,-1,p[2],p[1],p[3],p[0])
+  +flower(96,36,16,7,p[2],p[1])+flower(24,30,13,7,p[1],p[2])+petal(30,84,22,8,-110,p[3])+petal(84,80,20,8,110,p[3])},
+];
+/* figurative motif helpers */
+function bird(x,y,s,flip,body,wing,accent,eye){
+ return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">`
+ +petal(-8,10,40,8,118,accent)+petal(-8,10,44,8,140,wing)+petal(-8,10,38,7,96,accent)
+ +`<ellipse cx="0" cy="0" rx="24" ry="15" fill="${body}" transform="rotate(-18)"/>`
+ +petal(-2,6,30,11,62,wing)
+ +Ci(19,-14,9.5,body)+Poly(pts([[27,-16],[40,-12],[27,-8]]),accent)
+ +St("M15 -22 C12 -30 6 -34 0 -35 M19 -23 C18 -31 14 -36 8 -38",accent,3,'stroke-linecap="round"')
+ +Ci(21,-16,2.2,eye)+St("M2 14 V26 M12 12 V24",accent,3.2,'stroke-linecap="round"')+"</g>";
+}
+function butterfly(x,y,s,wing,accent,body){
+ return `<g transform="translate(${x} ${y}) scale(${s})">`
+ +`<ellipse cx="-17" cy="-13" rx="19" ry="12" fill="${wing}" transform="rotate(-32 -17 -13)"/>`
+ +`<ellipse cx="17" cy="-13" rx="19" ry="12" fill="${wing}" transform="rotate(32 17 -13)"/>`
+ +`<ellipse cx="-14" cy="12" rx="14" ry="10" fill="${accent}" transform="rotate(28 -14 12)"/>`
+ +`<ellipse cx="14" cy="12" rx="14" ry="10" fill="${accent}" transform="rotate(-28 14 12)"/>`
+ +Ci(-19,-15,4.5,accent)+Ci(19,-15,4.5,accent)+Ci(-14,12,3.4,wing)+Ci(14,12,3.4,wing)
+ +`<ellipse cx="0" cy="0" rx="4.6" ry="19" fill="${body}"/>`+Ci(0,-21,5,body)
+ +St("M-2 -25 C-9 -33 -15 -36 -20 -37 M2 -25 C9 -33 15 -36 20 -37",body,2.8,'stroke-linecap="round"')+"</g>";
+}
+function crane(x,y,s,body,accent,gold){
+ return `<g transform="translate(${x} ${y}) scale(${s})">`
+ +petal(-14,4,38,9,104,body)+petal(-14,4,34,8,126,gold)
+ +`<ellipse cx="-2" cy="2" rx="26" ry="14" fill="${body}" transform="rotate(-10)"/>`
+ +petal(-6,8,32,12,58,gold)
+ +St("M18 -4 C30 -14 30 -28 22 -38",body,7,'stroke-linecap="round"')
+ +Ci(21,-40,7.5,body)+Poly(pts([[27,-43],[44,-39],[27,-35]]),gold)+Ci(20,-46,4,accent)
+ +St("M0 15 L-4 34 M10 13 L12 32",gold,3,'stroke-linecap="round"')+"</g>";
+}
+function scarab(x,y,s,p){
+ return `<g transform="translate(${x} ${y}) scale(${s})">`
+ +petal(-6,2,42,13,-96,p[2])+petal(6,2,42,13,96,p[2])
+ +petal(-6,8,34,10,-72,p[1])+petal(6,8,34,10,72,p[1])
+ +`<ellipse cx="0" cy="6" rx="15" ry="20" fill="${p[1]}"/>`
+ +St("M0 -12 V24 M-13 -2 Q0 4 13 -2 M-14 10 Q0 16 14 10",p[0],3)
+ +Ci(0,-18,8,p[1])+Ci(0,-34,9,p[2])+Ring(0,-34,13,p[1],3)
+ +St("M-14 16 L-26 26 M14 16 L26 26 M-15 2 L-28 4 M15 2 L28 4",p[1],3.6,'stroke-linecap="round"')+"</g>";
+}
+
+
+/* source for every pattern: [label, url] — verified against public references */
+const SOURCES={
+ "hui": [
+  "上海市绿化和市容管理局《中国古建筑装饰之纹样的寓意》（回纹）",
+  "https://lhsr.sh.gov.cn/jnylwh/20230530/23d13945b8ca4f3986e2ee85eb921511.html"
+ ],
+ "yunlei": [
+  "维基百科《雲雷紋》",
+  "https://zh.wikipedia.org/wiki/%E9%9B%B2%E9%9B%B7%E7%B4%8B"
+ ],
+ "wan": [
+  "维基百科《万字不到头》",
+  "https://zh.wikipedia.org/wiki/%E4%B8%87%E5%AD%97%E4%B8%8D%E5%88%B0%E5%A4%B4"
+ ],
+ "binglie": [
+  "维基百科《冰裂纹》",
+  "https://zh.wikipedia.org/wiki/%E5%86%B0%E8%A3%82%E7%BA%B9"
+ ],
+ "chanzhi": [
+  "维基百科《缠枝莲纹》",
+  "https://zh.wikipedia.org/wiki/%E7%BC%A0%E6%9E%9D%E8%8E%B2%E7%BA%B9"
+ ],
+ "tongqian": [
+  "维基百科《方孔钱》（纹样母题原型）",
+  "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%AD%94%E9%92%B1"
+ ],
+ "fangsheng": [
+  "Chinese Showcase《Chinese Fangsheng pattern》",
+  "https://www.chinese-showcase.com/blogs/chinese-symbols/chinese-fangsheng-pattern"
+ ],
+ "haishui": [
+  "上海市绿化和市容管理局《中国古建筑装饰之纹样的寓意》（海浪纹／海水江崖纹）",
+  "https://lhsr.sh.gov.cn/jnylwh/20230530/23d13945b8ca4f3986e2ee85eb921511.html"
+ ],
+ "guibei": [
+  "上海市绿化和市容管理局《中国古建筑装饰之纹样的寓意》（龟背纹）",
+  "https://lhsr.sh.gov.cn/jnylwh/20230530/23d13945b8ca4f3986e2ee85eb921511.html"
+ ],
+ "ruyi": [
+  "上海市绿化和市容管理局《中国古建筑装饰之纹样的寓意》（如意纹、云纹）",
+  "https://lhsr.sh.gov.cn/jnylwh/20230530/23d13945b8ca4f3986e2ee85eb921511.html"
+ ],
+ "seigaiha": [
+  "维基百科《青海波》（日文）",
+  "https://ja.wikipedia.org/wiki/%E9%9D%92%E6%B5%B7%E6%B3%A2"
+ ],
+ "asanoha": [
+  "维基百科《麻の葉文様》（日文）",
+  "https://ja.wikipedia.org/wiki/%E9%BA%BB%E3%81%AE%E8%91%89%E6%96%87%E6%A7%98"
+ ],
+ "ichimatsu": [
+  "维基百科《市松模様》（日文）",
+  "https://ja.wikipedia.org/wiki/%E5%B8%82%E6%9D%BE%E6%A8%A1%E6%A7%98"
+ ],
+ "shippo": [
+  "Japanese Taste《Japanese Patterns (Wagara)》（七宝纹）",
+  "https://japanesetaste.de/blogs/japanese-taste-blog/japanese-patterns-wagara-history-meanings-traditional-designs"
+ ],
+ "yagasuri": [
+  "维基百科《矢絣》（日文）",
+  "https://ja.wikipedia.org/wiki/%E7%9F%A2%E7%B5%A3"
+ ],
+ "karakusa": [
+  "维基百科《唐草模様》（日文）",
+  "https://ja.wikipedia.org/wiki/%E5%94%90%E8%8D%89%E6%A8%A1%E6%A7%98"
+ ],
+ "greekkey": [
+  "Wikipedia《Meander (art)》",
+  "https://en.wikipedia.org/wiki/Meander_(art)"
+ ],
+ "eggdart": [
+  "Wikipedia《Egg-and-dart》",
+  "https://en.wikipedia.org/wiki/Egg-and-dart"
+ ],
+ "guilloche": [
+  "Wikipedia《Guilloché》",
+  "https://en.wikipedia.org/wiki/Guilloch%C3%A9"
+ ],
+ "romanmosaic": [
+  "Wikipedia《Roman mosaic》",
+  "https://en.wikipedia.org/wiki/Roman_mosaic"
+ ],
+ "acanthus": [
+  "Wikipedia《Acanthus (ornament)》",
+  "https://en.wikipedia.org/wiki/Acanthus_(ornament)"
+ ],
+ "girih": [
+  "Wikipedia《Girih》",
+  "https://en.wikipedia.org/wiki/Girih"
+ ],
+ "zellige": [
+  "Wikipedia《Zellij》",
+  "https://en.wikipedia.org/wiki/Zellij"
+ ],
+ "islimi": [
+  "Wikipedia《Arabesque》",
+  "https://en.wikipedia.org/wiki/Arabesque"
+ ],
+ "boteh": [
+  "Wikipedia《Paisley (design)》",
+  "https://en.wikipedia.org/wiki/Paisley_(design)"
+ ],
+ "cini": [
+  "剑桥菲茨威廉博物馆《Iznik Tile》",
+  "https://fitzmuseum.cam.ac.uk/learn-with-us/look-think-do/iznik-tile"
+ ],
+ "muqarnas": [
+  "Wikipedia《Islamic geometric patterns》",
+  "https://en.wikipedia.org/wiki/Islamic_geometric_patterns"
+ ],
+ "jaali": [
+  "Wikipedia《Jali》",
+  "https://en.wikipedia.org/wiki/Jali"
+ ],
+ "lotusindia": [
+  "Wikipedia《Sacred lotus in religious art》",
+  "https://en.wikipedia.org/wiki/Sacred_lotus_in_religious_art"
+ ],
+ "bandhani": [
+  "Wikipedia《Bandhani》",
+  "https://en.wikipedia.org/wiki/Bandhani"
+ ],
+ "kanok": [
+  "Wikipedia《Kranok pattern》",
+  "https://en.wikipedia.org/wiki/Kranok_pattern"
+ ],
+ "kawung": [
+  "Wikipedia《Batik kawung》",
+  "https://en.wikipedia.org/wiki/Batik_kawung"
+ ],
+ "parang": [
+  "Wikipedia《Parang (batik)》",
+  "https://en.wikipedia.org/wiki/Parang_(batik)"
+ ],
+ "kente": [
+  "Wikipedia《Kente cloth》",
+  "https://en.wikipedia.org/wiki/Kente_cloth"
+ ],
+ "bogolan": [
+  "Wikipedia《Bògòlanfini》",
+  "https://en.wikipedia.org/wiki/B%C3%B2g%C3%B2lanfini"
+ ],
+ "ndebele": [
+  "Wikipedia《Ndebele house painting》",
+  "https://en.wikipedia.org/wiki/Ndebele_house_painting"
+ ],
+ "kuba": [
+  "Wikipedia《Kuba textiles》",
+  "https://en.wikipedia.org/wiki/Kuba_textiles"
+ ],
+ "celtic": [
+  "Wikipedia《Celtic knot》",
+  "https://en.wikipedia.org/wiki/Celtic_knot"
+ ],
+ "gothic": [
+  "Wikipedia《Quatrefoil》",
+  "https://en.wikipedia.org/wiki/Quatrefoil"
+ ],
+ "fleur": [
+  "Wikipedia《Fleur-de-lis》",
+  "https://en.wikipedia.org/wiki/Fleur-de-lis"
+ ],
+ "azulejo": [
+  "Wikipedia《Azulejo》",
+  "https://en.wikipedia.org/wiki/Azulejo"
+ ],
+ "damask": [
+  "Wikipedia《Damask》",
+  "https://en.wikipedia.org/wiki/Damask"
+ ],
+ "byzantine": [
+  "Wikipedia《Byzantine mosaics》",
+  "https://en.wikipedia.org/wiki/Byzantine_mosaics"
+ ],
+ "greca": [
+  "Wikipedia《Xicalcoliuhqui》",
+  "https://en.wikipedia.org/wiki/Xicalcoliuhqui"
+ ],
+ "chakana": [
+  "Wikipedia《Chakana》",
+  "https://en.wikipedia.org/wiki/Chakana"
+ ],
+ "navajo": [
+  "Wikipedia《Navajo weaving》",
+  "https://en.wikipedia.org/wiki/Navajo_weaving"
+ ],
+ "tocapu": [
+  "Wikipedia《Tocapu》",
+  "https://en.wikipedia.org/wiki/Tocapu"
+ ],
+ "baoxiang": [
+  "维基百科《宝相花纹》",
+  "https://zh.wikipedia.org/wiki/%E5%AE%9D%E7%9B%B8%E8%8A%B1%E7%BA%B9"
+ ],
+ "fengniao": [
+  "维基百科《凤凰》",
+  "https://zh.wikipedia.org/wiki/%E5%87%A4%E5%87%B0"
+ ],
+ "dielianhua": [
+  "新浪收藏《传统吉祥纹饰识别指南》（蝶恋花）",
+  "https://collection.sina.cn/huizong/2018-09-25/detail-ihkmwytp0053335.d.html"
+ ],
+ "mudan": [
+  "维基百科《牡丹》",
+  "https://zh.wikipedia.org/wiki/%E7%89%A1%E4%B8%B9"
+ ],
+ "sakura": [
+  "The Kimono Gallery《Motif Meanings》（樱花、鹤）",
+  "https://www.thekimonogallery.com/information/motifs-91a31"
+ ],
+ "tsuru": [
+  "The Kimono Gallery《Motif Meanings》（鹤）",
+  "https://www.thekimonogallery.com/information/motifs-91a31"
+ ],
+ "palmette": [
+  "Wikipedia《Palmette》",
+  "https://en.wikipedia.org/wiki/Palmette"
+ ],
+ "egyptlotus": [
+  "Flinders Petrie《Egyptian Decorative Art》（莲花与纸莎草）",
+  "https://www.petrieproject.com/book/egyptian-decoritive-art"
+ ],
+ "scarab": [
+  "Wikipedia《Scarab (artifact)》",
+  "https://en.wikipedia.org/wiki/Scarab_(artifact)"
+ ],
+ "peacock": [
+  "Wikipedia《Indian peafowl》",
+  "https://en.wikipedia.org/wiki/Indian_peafowl"
+ ],
+ "persianbird": [
+  "Wikipedia《Arabesque》（伊斯兰装饰传统）",
+  "https://en.wikipedia.org/wiki/Arabesque"
+ ]
+};
+/* ---------- palettes ---------- */
+const PRESETS=[
+ {name:"原色",pal:null},
+ {name:"青花",pal:["#f6f3ec","#33587a","#8aaec4","#c2a15a"]},
+ {name:"墨韵",pal:["#f2eee2","#2b2b2b","#a64a3e","#8a8a7a"]},
+ {name:"朱金",pal:["#6e2a2a","#e6cfa0","#c98a4a","#f0e2c4"]},
+ {name:"黛绿",pal:["#24382e","#e0cfa0","#7aa49a","#c2a15a"]},
+ {name:"夜幕",pal:["#1e2430","#d8c690","#7a9aaa","#b06a5e"]},
+ {name:"素纸",pal:["#f4f1e8","#6b6252","#b0a58e","#d8d0bc"]},
+];
+const byId=id=>PATTERNS.find(p=>p.id===id);
+const noOf=p=>"No. "+String(PATTERNS.indexOf(p)+1).padStart(3,"0");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- SVG builders ---------- */
+let uid=0;
+function previewSVG(pat,pal,tilePx){
+ const id="pp"+(++uid);
+ return `<svg viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pat.name}平铺预览"><defs>`
+ +`<pattern id="${id}" width="${tilePx}" height="${tilePx}" patternUnits="userSpaceOnUse">`
+ +`<g transform="scale(${tilePx/120})">${pat.draw(pal)}</g></pattern></defs>`
+ +`<rect width="480" height="480" fill="url(#${id})"/></svg>`;
+}
+function unitSVG(pat,pal){
+ return `<svg viewBox="0 0 120 120" role="img" aria-label="${pat.name}单个单元">${pat.draw(pal)}</svg>`;
+}
+function sourceOf(pat){return SOURCES[pat.id]||["",""];}
+function standaloneTileSVG(pat,pal){
+ const s=sourceOf(pat);
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120">\n<title>${esc(pat.name)} ${esc(pat.en)} — 无缝平铺单元</title>\n<desc>历史公共领域纹样母题（${esc(pat.region)} · ${esc(pat.era)}），依据母题重新矢量绘制，非文物原件。此单元上下左右重复排列可无缝平铺。来源：${esc(s[0])} ${esc(s[1])}</desc>\n${pat.draw(pal)}\n</svg>`;
+}
+function standaloneTiledSVG(pat,pal){
+ const s=sourceOf(pat);
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">\n<title>${esc(pat.name)} ${esc(pat.en)} — 无缝平铺</title>\n<desc>历史公共领域纹样母题（${esc(pat.region)} · ${esc(pat.era)}），依据母题重新矢量绘制，非文物原件。由单个单元无缝重复平铺而成。来源：${esc(s[0])} ${esc(s[1])}</desc>\n<defs><pattern id="tile" width="120" height="120" patternUnits="userSpaceOnUse">${pat.draw(pal)}</pattern></defs>\n<rect width="960" height="960" fill="url(#tile)"/>\n</svg>`;
+}
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const state={q:"",region:"全部",type:"全部",tag:"全部标签",sort:"curated",ids:null,curatedName:""};
+const regions=["全部",...new Set(PATTERNS.map(p=>p.region))];
+const types=["全部",...new Set(PATTERNS.map(p=>p.type))];
+const allTags=[...new Set(PATTERNS.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b,"zh"));
+$("#statCount").textContent=PATTERNS.length;
+$("#statRegions").textContent=regions.length-1;
+
+/* ---------- hero stage ---------- */
+const FEATURED=["girih","baoxiang","seigaiha","celtic","zellige"].map(byId);
+let stageIdx=0,stageTimer=null;
+$("#stageFrame").innerHTML=FEATURED.map((p,i)=>
+ `<div class="slide${i===0?" on":""}" data-i="${i}">${previewSVG(p,p.pal,150)}</div>`).join("");
+$("#stageBars").innerHTML=FEATURED.map((p,i)=>
+ `<button type="button" data-i="${i}" class="${i===0?"on":""}" aria-label="展品：${p.name}"><i></i></button>`).join("");
+function showStage(i){
+ stageIdx=(i+FEATURED.length)%FEATURED.length;
+ const p=FEATURED[stageIdx];
+ document.querySelectorAll("#stageFrame .slide").forEach(el=>el.classList.toggle("on",+el.dataset.i===stageIdx));
+ document.querySelectorAll("#stageBars button").forEach(el=>el.classList.toggle("on",+el.dataset.i===stageIdx));
+ $("#stageTitle").textContent=p.name;
+ $("#stageSub").textContent=p.region+" · "+p.era+" · "+noOf(p);
+}
+function stageAuto(){
+ clearInterval(stageTimer);
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ stageTimer=setInterval(()=>showStage(stageIdx+1),5200);
+}
+document.querySelectorAll("#stageBars button").forEach(b=>b.onclick=()=>{showStage(+b.dataset.i);stageAuto();});
+$("#stageFrame").onclick=()=>openDetail(FEATURED[stageIdx]);
+$("#stageFrame").addEventListener("keydown",e=>{
+ if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(FEATURED[stageIdx]);}
+});
+showStage(0);stageAuto();
+
+/* pattern strip */
+const stripIds=["hui","seigaiha","girih","azulejo","celtic","kente","shippo","greekkey","boteh","asanoha","chakana","baoxiang"];
+const stripHTML=stripIds.map(id=>{const p=byId(id);return `<span class="cell">${previewSVG(p,p.pal,92)}</span>`;}).join("");
+$("#stripTrack").innerHTML=stripHTML+stripHTML;
+
+/* ---------- curated pathways ---------- */
+const EXHIBITS=[
+ {title:"水，被画成秩序",desc:"海浪、河流与鳞波——不同文明不约而同地把水收进几何里，祈愿平静与绵长。",
+  ids:["seigaiha","haishui","greekkey","yunlei","karakusa","ruyi"]},
+ {title:"星与几何的无限",desc:"八角星、圆环与镂空窗棂：以有限的砖与线，拼出看似无穷的宇宙秩序。",
+  ids:["girih","zellige","jaali","shippo","muqarnas","gothic"]},
+ {title:"花鸟生灵的愿望",desc:"宝相花、凤鸟、鹤与孔雀羽——把富贵、长寿与爱情，绣进衣纹、瓷面与地毯。",
+  ids:["baoxiang","fengniao","tsuru","peacock","persianbird","sakura"]},
+];
+$("#exhibitGrid").innerHTML=EXHIBITS.map((ex,i)=>{
+ const tiles=ex.ids.slice(0,3).map(id=>{const p=byId(id);return `<span>${previewSVG(p,p.pal,130)}</span>`;}).join("");
+ return `<button type="button" class="exhibit" data-ex="${i}">
+  <span class="tiles">${tiles}</span>
+  <h3>${ex.title}</h3><p>${ex.desc}</p>
+  <span class="go">进入这一组 · ${ex.ids.length} 种 →</span></button>`;
+}).join("");
+document.querySelectorAll(".exhibit").forEach(b=>b.onclick=()=>{
+ const ex=EXHIBITS[+b.dataset.ex];
+ clearFilters(false);state.ids=ex.ids;state.curatedName=ex.title;render();
+ document.querySelector("#collection").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- regions index ---------- */
+$("#regionList").innerHTML=regions.slice(1).map((r,i)=>{
+ const list=PATTERNS.filter(p=>p.region===r);
+ return `<button type="button" class="regionrow" data-region="${r}">
+  <span class="idx">${String(i+1).padStart(2,"0")}</span>
+  <span><span class="nm">${r}</span><br><span class="ex">${list.slice(0,4).map(p=>p.name).join(" · ")}…</span></span>
+  <span class="ct">${list.length} <small>种</small></span>
+  <span aria-hidden="true">→</span></button>`;
+}).join("");
+document.querySelectorAll(".regionrow").forEach(b=>b.onclick=()=>{
+ clearFilters(false);state.region=b.dataset.region;render();
+ document.querySelector("#collection").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- filtering ---------- */
+function chipRow(el,items,key){
+ el.querySelectorAll(".chip").forEach(c=>c.remove());
+ for(const it of items){
+  const b=document.createElement("button");b.type="button";
+  b.className="chip"+(state[key]===it?" on":"");b.textContent=it;
+  b.setAttribute("aria-pressed",state[key]===it?"true":"false");
+  b.onclick=()=>{state[key]=it;state.ids=null;render();};
+  el.appendChild(b);
+ }
+}
+const tagSel=$("#tagSel");
+tagSel.innerHTML=["全部标签",...allTags].map(t=>`<option>${t}</option>`).join("");
+tagSel.onchange=()=>{state.tag=tagSel.value;state.ids=null;render();};
+$("#q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.ids=null;render();});
+$("#sortSel").onchange=e=>{state.sort=e.target.value;render();};
+function clearFilters(doRender=true){
+ state.q="";state.region="全部";state.type="全部";state.tag="全部标签";state.ids=null;state.curatedName="";
+ $("#q").value="";tagSel.value="全部标签";
+ if(doRender)render();
+}
+$("#clearBtn").onclick=()=>clearFilters();
+$("#emptyClear").onclick=()=>clearFilters();
+$("#randomBtn").onclick=()=>openDetail(PATTERNS[Math.floor(Math.random()*PATTERNS.length)]);
+$("#viewLarge").onclick=()=>setView(true);
+$("#viewSmall").onclick=()=>setView(false);
+function setView(large){
+ $("#grid").className="grid "+(large?"large":"small");
+ $("#viewLarge").classList.toggle("on",large);
+ $("#viewSmall").classList.toggle("on",!large);
+}
+function filtered(){
+ let list=PATTERNS.filter(p=>{
+  if(state.ids&&!state.ids.includes(p.id))return false;
+  if(state.region!=="全部"&&p.region!==state.region)return false;
+  if(state.type!=="全部"&&p.type!==state.type)return false;
+  if(state.tag!=="全部标签"&&!p.tags.includes(state.tag))return false;
+  if(state.q){
+   const hay=(p.name+p.en+p.region+p.era+p.type+p.medium+p.tags.join("")+p.desc+sourceOf(p)[0]).toLowerCase();
+   if(!hay.includes(state.q))return false;
+  }
+  return true;
+ });
+ if(state.sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"zh"));
+ if(state.sort==="region")list=[...list].sort((a,b)=>a.region.localeCompare(b.region,"zh")||a.name.localeCompare(b.name,"zh"));
+ return list;
+}
+function render(){
+ chipRow($("#regionChips"),regions,"region");
+ chipRow($("#typeChips"),types,"type");
+ const list=filtered();
+ $("#countText").innerHTML=(state.ids?`展览「<b>${state.curatedName}</b>」 · `:"")
+  +`共 <b>${list.length}</b> 种纹样`+(list.length<PATTERNS.length?`（全部 ${PATTERNS.length} 种）`:"")
+  +" · 每种均附来源";
+ $("#empty").hidden=list.length>0;
+ $("#grid").innerHTML=list.map((p,i)=>
+  `<button type="button" class="card" data-id="${p.id}" style="animation-delay:${Math.min(i,14)*45}ms" aria-label="查看${p.name}详情">
+    <span class="tile">${previewSVG(p,p.pal,118)}</span>
+    <span class="no"><span>${noOf(p)}</span><span class="src">附来源 ↗</span></span>
+    <h3>${p.name}</h3>
+    <span class="en">${p.en}</span><br>
+    <span class="sub">${p.region} · ${p.era} · ${p.type}</span>
+  </button>`).join("");
+ document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openDetail(byId(c.dataset.id)));
+}
+
+/* ---------- detail ---------- */
+let cur=null,curPal=null,curPreset=0,tileSize=104,lastFocus=null;
+const overlay=$("#overlay");
+function openDetail(pat){
+ cur=pat;curPreset=0;curPal=[...pat.pal];
+ lastFocus=document.activeElement;
+ const s=sourceOf(pat);
+ $("#dCrumb").innerHTML=`藏品 / <b>${pat.name}</b> · ${pat.region} · ${pat.type}`;
+ $("#dNo").textContent=noOf(pat)+" · "+pat.region;
+ $("#dName").textContent=pat.name;
+ $("#dEn").textContent=pat.en;
+ $("#dRegion").textContent=pat.region;
+ $("#dEra").textContent=pat.era;
+ $("#dType").textContent=pat.type;
+ $("#dMedium").textContent=pat.medium;
+ $("#dDesc").textContent=pat.desc;
+ $("#dSourceNote").textContent="本页图形为依据历史母题的矢量复绘，并非文物原件。母题的历史与含义可查以下公开资料：";
+ const link=$("#dSourceLink");
+ link.href=s[1];link.textContent=s[0]+" ↗";
+ $("#dTags").innerHTML=pat.tags.map(t=>`<button type="button" class="tagbtn" data-tag="${t}"># ${t}</button>`).join("");
+ document.querySelectorAll(".tagbtn").forEach(b=>b.onclick=()=>{
+   clearFilters(false);state.tag=b.dataset.tag;tagSel.value=b.dataset.tag;
+   closeDetail();render();
+   document.querySelector("#collection").scrollIntoView({behavior:"smooth"});
+ });
+ const related=PATTERNS.filter(p=>p.region===pat.region&&p.id!==pat.id).slice(0,4);
+ $("#relatedRow").innerHTML=related.map(p=>
+  `<button type="button" data-id="${p.id}" aria-label="查看${p.name}">
+    <span class="t">${previewSVG(p,p.pal,90)}</span><span class="n">${p.name}</span></button>`).join("");
+ document.querySelectorAll("#relatedRow button").forEach(b=>b.onclick=()=>openDetail(byId(b.dataset.id)));
+ renderPalettes();refreshDetail();
+ overlay.classList.add("open");overlay.scrollTop=0;
+ document.body.style.overflow="hidden";
+ $("#closeBtn").focus();
+}
+function closeDetail(){
+ overlay.classList.remove("open");document.body.style.overflow="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("#closeBtn").onclick=closeDetail;
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeDetail();});
+document.addEventListener("keydown",e=>{
+ if(!overlay.classList.contains("open"))return;
+ if(e.key==="Escape")closeDetail();
+ if(e.key==="ArrowLeft")step(-1);
+ if(e.key==="ArrowRight")step(1);
+});
+function step(d){
+ const list=filtered().length?filtered():PATTERNS;
+ let i=list.findIndex(p=>p.id===cur.id);
+ if(i<0)i=0;
+ openDetail(list[(i+d+list.length)%list.length]);
+}
+$("#prevBtn").onclick=()=>step(-1);
+$("#nextBtn").onclick=()=>step(1);
+function renderPalettes(){
+ $("#palettes").innerHTML=PRESETS.map((pr,i)=>{
+  const pal=pr.pal||cur.pal;
+  return `<button type="button" class="palbtn${i===curPreset?" on":""}" data-i="${i}">
+   <span class="swatches">${pal.map(c=>`<i style="background:${c}"></i>`).join("")}</span>${pr.name}</button>`;
+ }).join("");
+ document.querySelectorAll(".palbtn").forEach(b=>b.onclick=()=>{
+  curPreset=+b.dataset.i;
+  curPal=[...(PRESETS[curPreset].pal||cur.pal)];
+  renderPalettes();refreshDetail();
+ });
+}
+function refreshDetail(){
+ $("#bigPreview").innerHTML=previewSVG(cur,curPal,tileSize*480/560);
+ $("#unitPreview").innerHTML=unitSVG(cur,curPal);
+ $("#sizeOut").textContent="单元 "+tileSize+"px";
+ $("#cBg").value=curPal[0];$("#cMain").value=curPal[1];$("#cAccent").value=curPal[2];
+ $("#hexRow").innerHTML=curPal.map(c=>
+  `<button type="button" class="hexchip" data-hex="${c}"><i style="background:${c}"></i>${c.toUpperCase()}</button>`).join("");
+ document.querySelectorAll(".hexchip").forEach(b=>b.onclick=()=>copyText(b.dataset.hex.toUpperCase(),"已复制色值 "+b.dataset.hex.toUpperCase()));
+}
+$("#sizeRange").addEventListener("input",e=>{tileSize=+e.target.value;refreshDetail();});
+for(const [id,idx] of[["#cBg",0],["#cMain",1],["#cAccent",2]]){
+ $(id).addEventListener("input",e=>{curPal[idx]=e.target.value;curPreset=-1;renderPalettes();refreshDetail();});
+}
+
+/* ---------- download / copy ---------- */
+function toast(msg){
+ const t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);
+}
+function download(name,content,type){
+ const blob=content instanceof Blob?content:new Blob([content],{type:type||"image/svg+xml;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function copyText(text,msg){
+ try{await navigator.clipboard.writeText(text);toast(msg);}
+ catch(e){
+  const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");toast(msg);}catch(_){toast("复制失败，请使用下载");}
+  ta.remove();
+ }
+}
+$("#dlTile").onclick=()=>{download(cur.id+"-seamless-tile.svg",standaloneTileSVG(cur,curPal));toast("已下载「"+cur.name+"」无缝单元 SVG（含出处）");};
+$("#dlTiled").onclick=()=>{download(cur.id+"-tiled.svg",standaloneTiledSVG(cur,curPal));toast("已下载「"+cur.name+"」平铺 SVG（含出处）");};
+$("#copySvg").onclick=()=>copyText(standaloneTileSVG(cur,curPal),"已复制 SVG 代码，可直接粘贴使用");
+$("#copyCite").onclick=()=>{
+ const s=sourceOf(cur);
+ copyText(`「${cur.name}」（${cur.en}），${cur.region} · ${cur.era}，常见于${cur.medium}。图形为依据历史母题的矢量复绘。来源：${s[0]} ${s[1]}`,"已复制出处，可用于标注来源");
+};
+$("#dlPng").onclick=()=>{
+ const svg=standaloneTiledSVG(cur,curPal);
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement("canvas");c.width=c.height=1200;
+  c.getContext("2d").drawImage(img,0,0,1200,1200);
+  c.toBlob(b=>{download(cur.id+"-tiled.png",b);toast("已下载「"+cur.name+"」平铺 PNG");},"image/png");
+ };
+ img.onerror=()=>toast("PNG 生成失败，请改用 SVG 下载");
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+};
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+render();
+
+</script>
+</body>
+</html>
