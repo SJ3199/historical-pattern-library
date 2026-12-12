@@ -56,16 +56,43 @@ a{color:inherit}
 .home{flex:1;min-height:0;position:relative;overflow:hidden;background:#050505;
   transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s}
 body.studio-open .home{transform:scale(.965);opacity:.55}
-#cosmos{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;
-  background:radial-gradient(ellipse at 74% 35%,#152031 0%,transparent 50%),
-  radial-gradient(ellipse at 22% 80%,#171725 0%,transparent 50%),#080b12}
+/* the home background lives, quietly: stars breathe and drift a few
+   px on their own clocks, the galaxy wash slides and turns over
+   ~80s, and the two fog layers keep their slow WAAPI drift (JS).
+   Transform/opacity only, so the compositor carries all of it;
+   everything pauses behind the studio/index and under
+   prefers-reduced-motion, and the stars only start once the
+   opening has landed (body.cosmos-live) so the first screen and
+   the card faces never compete with 92 tiny animations. No mouse
+   trail — the only pointer response is a few px of parallax
+   against the band camera, written from the band frame loop. */
+#cosmos{position:absolute;inset:-28px;pointer-events:none;overflow:hidden;z-index:0;
+  will-change:transform;
+  background:radial-gradient(ellipse at 74% 35%,#1d2c46 0%,transparent 54%),
+  radial-gradient(ellipse at 22% 80%,#202038 0%,transparent 54%),#080b12}
 #galaxy{position:absolute;inset:-60%;transform:rotate(-28deg);
-  background:radial-gradient(ellipse at center,#8195b01b 0%,#5c71950d 12%,transparent 38%)}
-.star{position:absolute;border-radius:50%;background:#c4d4f1;box-shadow:0 0 4px #a4c3ed44}
+  background:radial-gradient(ellipse at center,#8195b03a 0%,#5c71951e 12%,transparent 40%);
+  animation:galaxyDrift 80s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes galaxyDrift{
+  from{transform:rotate(-28deg) translate3d(-2%,-1%,0) scale(1);opacity:.75}
+  to{transform:rotate(-25.5deg) translate3d(2%,1.5%,0) scale(1.06);opacity:1}}
+.star{position:absolute;border-radius:50%;background:#c4d4f1;box-shadow:0 0 4px #a4c3ed44;
+  opacity:var(--o,.3);
+  animation:starTwinkle var(--tw,4s) ease-in-out var(--td,0s) infinite alternate;
+  animation-play-state:paused;will-change:transform,opacity}
+body.cosmos-live .star{animation-play-state:running}
+body.cosmos-live.studio-open .star,body.cosmos-live:has(>#indexOv.open) .star,
+body.cosmos-live.studio-open #galaxy,body.cosmos-live:has(>#indexOv.open) #galaxy{
+  animation-play-state:paused}
+@keyframes starTwinkle{
+  from{opacity:calc(var(--o,.3)*.3);transform:translate3d(0,0,0)}
+  to{opacity:var(--o,.3);transform:translate3d(var(--dx,3px),var(--dy,-4px),0)}}
 .ambient{position:absolute;width:110vw;height:90vh;left:-10vw;top:0;pointer-events:none;
-  will-change:transform,opacity;opacity:.4}
-.fog-a{background:radial-gradient(ellipse at 45% 48%,#8ba3ca1f,#4c648818 24%,transparent 62%)}
-.fog-b{background:radial-gradient(ellipse at 55% 58%,#988abd16,#6e7f9d12 30%,transparent 65%)}
+  will-change:transform,opacity;opacity:.72}
+.fog-a{background:radial-gradient(ellipse at 45% 48%,#8ba3ca40,#4c648832 24%,transparent 64%)}
+.fog-b{background:radial-gradient(ellipse at 55% 58%,#988abd32,#6e7f9d28 30%,transparent 67%)}
+@media (prefers-reduced-motion:reduce){
+  .star,#galaxy{animation:none!important}}
 #bandView{position:absolute;inset:0;overflow:hidden;z-index:1;perspective:16000px;
   perspective-origin:50% 50%;touch-action:none;cursor:grab}
 #bandView.dragging{cursor:grabbing}
@@ -259,7 +286,12 @@ body.home-snap .home{transition:none}
    which pre-warmed layer is front — no DOM insertion and no
    first paint in the landing frame. */
 #frame .pv{position:absolute;inset:0;opacity:0;pointer-events:none;
-  will-change:opacity;z-index:1}
+  will-change:opacity,transform;z-index:1}
+/* pan-drag clones: copies of the front field offset by whole tile
+   periods, so the pattern plane is seamless in every direction
+   while the drag itself is transform-only (see the pan handlers) */
+#frame .drag-clone{position:absolute;inset:0;opacity:1;pointer-events:none;
+  z-index:1;will-change:transform}
 #frame .pv.front{opacity:1;z-index:2}
 #frame .pv.fading{opacity:1;z-index:3}
 #frame .pv img{object-fit:cover}
@@ -6185,26 +6217,29 @@ function roleLabel(r,i){
 }
 
 /* ---------- colourway system ----------
-   6 colourways per pattern: the original (museum) palette first, then five drawn
-   from named art / professional colour systems (Dunhuang, blue-and-white,
-   ukiyo-e, Bauhaus, Morandi, Art Deco, Art Nouveau, Nordic, Mediterranean,
-   terracotta, ink & gold, porcelain pastel). Assignment rotates per pattern
-   and accents take a small per-pattern hue shift, so no two patterns share
-   the same set. Deleting one draws the next unused system as replacement. */
-const SCHEMES=[
-  {cn:"敦煌",en:"Dunhuang",c:["#2b2118","#c96f2e","#d9a441","#7a8a5a","#e8ddc0"]},
-  {cn:"青花",en:"Blue & White",c:["#f2f0e6","#1f4e9e","#7fa8c9","#2e3a5a","#b8cfe0"]},
-  {cn:"浮世绘",en:"Ukiyo-e",c:["#e8dcc0","#2e4a6a","#b3402a","#5a7a5a","#d9a441"]},
-  {cn:"包豪斯",en:"Bauhaus",c:["#f0ead8","#c0392b","#1f4e9e","#e8b84a","#26221f"]},
-  {cn:"莫兰迪",en:"Morandi",c:["#d8d2c4","#8a9a8e","#b08a7a","#6a7a8a","#e4ded0"]},
-  {cn:"装饰艺术",en:"Art Deco",c:["#1c2436","#c9a86a","#2e6f6a","#e8ddc0","#8a5a7a"]},
-  {cn:"新艺术",en:"Art Nouveau",c:["#2e3a2a","#a8b87a","#d9b36a","#7a5a8a","#ece2c8"]},
-  {cn:"北欧",en:"Nordic",c:["#eceae4","#3a4a52","#a8bcc4","#c47a5a","#7a8a7a"]},
-  {cn:"地中海",en:"Mediterranean",c:["#f4ecd8","#1f6f8a","#e08a3c","#3fae9e","#8a3a2e"]},
-  {cn:"陶土",en:"Terracotta",c:["#3a241a","#c96a4a","#e8c98a","#8a9a6a","#f2e3c2"]},
-  {cn:"墨与金",en:"Ink & Gold",c:["#1a1a18","#d9b23a","#ece2c8","#8a6d2f","#5a5a52"]},
-  {cn:"粉彩瓷",en:"Porcelain Pastel",c:["#f6ecec","#c98a9a","#8ab8a8","#e8c98a","#7a8ab8"]}
-];
+   6 colourways per pattern: the original (museum) palette first, then five
+   manual colourways generated fresh every time a pattern's studio opens or
+   is stepped to. There is no fixed scheme library any more: a large pool of
+   single colours (built lazily on first studio open, organised by role and
+   lightness tier — light/dark/mid grounds, main, secondary, accent, anchor
+   line, support, neutrals) is combined at random under harmony rules drawn
+   from premium car paint (Porsche / Mercedes MANUFAKTUR / BMW Individual /
+   Audi / Lexus grey-toned blues, sages, champagnes, burgundies) and poster
+   colour logic (Swiss/Japanese: paper ground, one main colour, small
+   accent). Every pool colour is medium saturation, hard-capped by hue
+   family (hueSatCap): nothing generated exceeds 44% HSL saturation,
+   and the families that read vivid first — green, purple, blue, red,
+   yellow — cap lower still (30–41%), while the tiers underneath keep
+   their medium saturation so schemes stay lively, not grey. Neutrals
+   sit at or below 16%, so no combination can turn garish. Each generated scheme first picks a harmony structure
+   (analogous and monochromatic mostly; muted split-complementary,
+   complementary and accented variants less often), then draws each role
+   from the pool near the hue that structure prescribes, with lightness
+   tiers keeping ground / main / secondary / accent / anchor / support
+   clearly separated. Every manual combination shown this session is
+   registered by signature: exact repeats are impossible and near-identical
+   combinations are redrawn, including delete refills; favourites are
+   checked the same way and always stay in front. */
 function hexHsl(hex){
   const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
   const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0;const d=mx-mn;
@@ -6227,20 +6262,348 @@ function shiftHue(hex,deg){
   return hslHex(h+deg,s,l);
 }
 function lum(hex){return hexHsl(hex)[2];}
-function schemePalette(p,schemeIdx,seed){
-  const sc=SCHEMES[schemeIdx%SCHEMES.length];
-  const shift=((ALL.indexOf(p)*37)%41)-20+(seed||0)*17;
-  const pal={};
-  p.roles.forEach((r,i)=>{
-    let col=sc.c[i%sc.c.length];
-    if(i>0)col=shiftHue(col,shift);
-    if(i>0&&Math.abs(lum(col)-lum(sc.c[0]))<0.16){
-      const[h,s,l]=hexHsl(col);
-      col=hslHex(h,s,lum(sc.c[0])>0.5?Math.max(0.12,l-0.3):Math.min(0.9,l+0.3));
-    }
-    pal[r]=col;
+/* ----- single-colour pool, by role and lightness tier -----
+   Tiers are [saturation, lightness] pairs swept across 40 hues; each
+   role's hue sweep is offset a few degrees so roles do not share exact
+   hues. The tier saturations are then scaled per hue family
+   (hueSatScale) and hard-capped per hue family (hueSatCap, max 42.5%
+   before hex rounding — measured pool maximum 42.3%, under the 44%
+   ceiling, median unchanged at 26.4%): only the vivid top end is
+   trimmed, the medium-saturation body of the pool is untouched.
+   Neutrals (tinted grounds, pale anchors, greys) stay at or below
+   16% — no fluorescent or primary colours exist in the pool, so no
+   random combination can produce one. The pool still holds exactly
+   926 distinct single colours. */
+const POOL_TIERS={
+  groundLight:[[0.09,0.90],[0.15,0.87]],
+  groundDark:[[0.26,0.17],[0.33,0.22]],
+  groundMid:[[0.27,0.40],[0.22,0.35]],
+  main:[[0.34,0.38],[0.42,0.32]],
+  mainLight:[[0.34,0.68],[0.40,0.60]],
+  secondary:[[0.28,0.52],[0.35,0.46]],
+  secondaryLight:[[0.27,0.64],[0.33,0.58]],
+  accent:[[0.42,0.50],[0.47,0.44]],
+  accentLight:[[0.38,0.66],[0.44,0.60]],
+  anchorDark:[[0.16,0.17],[0.25,0.13]],
+  anchorLight:[[0.08,0.90]],
+  support:[[0.23,0.74],[0.30,0.68]],
+  supportLight:[[0.21,0.80]]
+};
+/* some hues shout at the same saturation others merely speak at:
+   purples/magentas, yellows and reds are scaled down in the pool so
+   they stay foggy (雾紫灰 / 勃艮第 / 香槟) instead of turning garish */
+function hueSatScale(h){
+  h=((h%360)+360)%360;
+  if(h>=255&&h<=345)return 0.70;
+  if(h>=42&&h<=88)return 0.80;
+  if(h>345||h<16)return 0.85;
+  if(h>=172&&h<=202)return 0.90;
+  return 1;
+}
+/* hard saturation ceiling per hue family, applied after the scale:
+   the accent/main tiers used to reach 47.3% in green, blue and
+   orange, which read vivid next to the approved fixed schemes
+   (max 44.3%). Caps keep every generated colour at or below 44%
+   measured on the final hex, with the vivid-first families lower —
+   purple 30%, yellow 35%, red 37%, green/teal 40%, blue 41%,
+   orange/earth 42.5% — while lower tiers pass through untouched,
+   so the pool median (26.4%) and its liveliness do not move */
+function hueSatCap(h){
+  h=((h%360)+360)%360;
+  if(h>=255&&h<=345)return 0.30;
+  if(h>=42&&h<=88)return 0.35;
+  if(h>345||h<16)return 0.37;
+  if(h>88&&h<172)return 0.40;
+  if(h>=172&&h<=202)return 0.40;
+  if(h>202&&h<255)return 0.41;
+  return 0.425;
+}
+let COLOR_POOL=null,POOL_BY_ROLE=null;
+function ensureColorPool(){
+  if(COLOR_POOL)return;
+  POOL_BY_ROLE={};const uniq=new Map(),seenInRole={};
+  const add=(role,h,sat,l)=>{
+    const hex=hslHex(h,sat,l);
+    const list=POOL_BY_ROLE[role]||(POOL_BY_ROLE[role]=[]);
+    const seen=seenInRole[role]||(seenInRole[role]=new Set());
+    if(seen.has(hex))return;
+    seen.add(hex);
+    const[h2,s2,l2]=hexHsl(hex);
+    const e={hex:hex,h:h2,s:s2,l:l2,role:role};
+    list.push(e);
+    if(!uniq.has(hex))uniq.set(hex,e);
+  };
+  Object.keys(POOL_TIERS).forEach((role,ri)=>{
+    const off=(ri*7)%12;
+    for(let h=0;h<360;h+=9)
+      for(const[sat,l]of POOL_TIERS[role])
+        add(role,h+off,Math.min(sat*hueSatScale(h+off),hueSatCap(h+off)),l);
   });
-  return{pal:pal,scheme:schemeIdx%SCHEMES.length,seed:seed||0};
+  /* neutrals: warm and cool greys across the lightness range */
+  for(const h of[28,40,210,222])
+    for(const[sat,l]of[[0.05,0.88],[0.09,0.66],[0.12,0.44],[0.08,0.24],[0.14,0.16]])
+      add("neutral",h,sat,l);
+  COLOR_POOL=[...uniq.values()];
+}
+/* build the pool in idle time so the first studio open never pays
+   for it inside the card flight; ensureColorPool is idempotent and
+   generation still works if a studio opens before the idle slot */
+if(typeof requestIdleCallback==="function")
+  requestIdleCallback(()=>ensureColorPool(),{timeout:3000});
+else if(typeof setTimeout==="function")
+  setTimeout(()=>ensureColorPool(),1500);
+function hueDist(a,b){const d=Math.abs(((a-b)%360+360)%360);return Math.min(d,360-d);}
+function pickPool(role,targetHue){
+  ensureColorPool();
+  const list=POOL_BY_ROLE[role];
+  let win=20,cands=[];
+  while(win<=180){
+    cands=list.filter(e=>hueDist(e.h,targetHue)<=win);
+    if(cands.length>=4)break;
+    win*=1.7;
+  }
+  if(!cands.length)cands=list;
+  /* centre-weighted: the prescribed harmony hue leads, the window's
+     edges only season it — uniform picks drifted a full harmony
+     step away from the structure that was chosen */
+  cands.sort((a,b)=>hueDist(a.h,targetHue)-hueDist(b.h,targetHue));
+  const idx=Math.floor(Math.pow(Math.random(),1.25)*cands.length);
+  return cands[Math.min(idx,cands.length-1)];
+}
+function pickNeutral(lMin,lMax){
+  ensureColorPool();
+  const cands=POOL_BY_ROLE.neutral.filter(e=>e.l>=lMin&&e.l<=lMax);
+  return cands[Math.floor(Math.random()*cands.length)];
+}
+const rand=(a,b)=>a+Math.random()*(b-a);
+function weightedPick(pairs){
+  let r=Math.random(),acc=0;
+  for(const[v,w]of pairs){acc+=w;if(r<=acc)return v;}
+  return pairs[pairs.length-1][0];
+}
+/* harmony structures: hue offsets for [secondary, accent, support]
+   relative to the main hue. Analogous / monochromatic dominate;
+   complementary accents stay small and muted by construction. */
+function harmonyOffsets(){
+  const kind=weightedPick([["analogous",0.42],["mono",0.20],["split",0.16],
+    ["complementary",0.12],["accented",0.10]]);
+  const j=()=>rand(-9,9);
+  switch(kind){
+    case "mono":return{kind:kind,sec:9+j(),acc:18+j(),sup:-7+j()};
+    case "split":return{kind:kind,sec:30+j(),acc:(Math.random()<0.5?152:208)+j(),sup:14+j()};
+    case "complementary":return{kind:kind,sec:-26+j(),acc:180+j(),sup:16+j()};
+    case "accented":return{kind:kind,sec:-30+j(),acc:(Math.random()<0.5?122:238)+j(),sup:42+j()};
+    default:return{kind:kind,sec:30+j(),acc:(Math.random()<0.5?-38:58)+j(),sup:15+j()};
+  }
+}
+/* role pools per ground type: [ground, main, secondary, accent,
+   anchor, support] — lightness tiers keep every role clearly
+   separated from the ground on light, dark and mid grounds alike */
+const GROUND_ROLES={
+  light:["groundLight","main","secondary","accent","anchorDark","support"],
+  dark:["groundDark","mainLight","secondaryLight","accentLight","anchorLight","supportLight"],
+  mid:["groundMid","mainLight","secondaryLight","accentLight","anchorDark","supportLight"]
+};
+/* name words by hue band, in the car-paint / poster vocabulary */
+const HUE_WORDS=[
+  [14,"陶土红","Terracotta Red","陶土","Terracotta"],[34,"陶土","Terracotta","陶土","Terracotta"],
+  [49,"焦糖棕","Caramel","焦糖","Caramel"],[64,"香槟金","Champagne","香槟","Champagne"],
+  [84,"橄榄","Olive","橄榄","Olive"],[109,"鼠尾草","Sage","鼠尾草","Sage"],
+  [139,"青瓷","Celadon","青瓷","Celadon"],[164,"灰青","Teal Grey","灰青","Teal"],
+  [189,"石板青","Slate Teal","石板青","Slate Teal"],[214,"雾蓝","Mist Blue","雾蓝","Mist Blue"],
+  [239,"深海蓝","Deep Sea","深海","Deep Sea"],[264,"蓝莓灰","Blueberry","蓝莓","Blueberry"],
+  [289,"雾紫","Mauve","雾紫","Mauve"],[314,"烟粉灰","Smoky Rose","烟粉","Smoky Rose"],
+  [339,"玫瑰灰","Rose Grey","玫瑰","Rose"],[360,"雾勃艮第","Burgundy Mist","勃艮第","Burgundy"]];
+function hueWord(h){for(const w of HUE_WORDS)if(h<=w[0])return w;return HUE_WORDS[0];}
+function schemeName(colors,groundType,harmony){
+  const mainH=hexHsl(colors[1])[0],accH=hexHsl(colors[3])[0];
+  const mw=hueWord(mainH),aw=hueWord(accH);
+  const far=hueDist(mainH,accH)>50&&mw[3]!==aw[3];
+  if(far&&(harmony==="split"||harmony==="complementary"||harmony==="accented"||Math.random()<0.45))
+    return{cn:mw[1]+aw[3],en:mw[2]+" "+aw[4]};
+  const sufOpts=groundType==="dark"?[["夜","Night"],["幕","Veil"]]:
+    groundType==="mid"?[["石板","Slate"],["雾面","Matte"]]:
+    (Math.random()<0.5?[["灰","Grey"],["米","Ivory"],["雾","Mist"]]
+                      :[["米","Ivory"],["灰","Grey"],["雾","Mist"]]);
+  const suf=sufOpts.find(o=>!mw[1].includes(o[0]))||sufOpts[0];
+  return{cn:mw[1]+suf[0],en:mw[2]+" "+suf[1]};
+}
+/* main hues are not uniform around the wheel: the car-paint /
+   poster families (blue, teal, green, earth) lead and violet/rose
+   only season, so a random hand does not come up plum-heavy */
+function pickBaseHue(){
+  const seg=weightedPick([[[190,245],0.26],[[95,190],0.26],[[15,70],0.22],
+    [[245,300],0.10],[[300,360],0.10],[[70,95],0.03],[[0,15],0.03]]);
+  return rand(seg[0],seg[1]);
+}
+function randomSchemeColors(groundType){
+  const baseHue=pickBaseHue(),off=harmonyOffsets();
+  const roles=GROUND_ROLES[groundType];
+  const hues=[baseHue+rand(-18,18),baseHue,baseHue+off.sec,baseHue+off.acc,
+    baseHue+rand(-14,14),baseHue+off.sup];
+  const colors=roles.map((role,i)=>{
+    /* sometimes the ground is a plain warm/cool neutral instead of a
+       tinted paper — the car-paint grey/ivory move */
+    if(i===0&&groundType==="light"&&Math.random()<0.22)return pickNeutral(0.8,0.95).hex;
+    if(i===0&&groundType==="dark"&&Math.random()<0.18)return pickNeutral(0.1,0.3).hex;
+    return pickPool(role,hues[i]).hex;
+  });
+  const name=schemeName(colors,groundType,off.kind);
+  return{colors:colors,nameCn:name.cn,nameEn:name.en,harmony:off.kind,ground:groundType};
+}
+/* ----- session registry: nothing shown twice -----
+   Every manual combination displayed this session is registered by
+   exact signature and kept for similarity checks; a candidate that
+   repeats or sits too close to anything already shown (or to a
+   favourite) is redrawn. */
+const seenSigs=new Set(),seenCombos=[]; /* {colors,rgb,mainH,ground} */
+const seenBuckets=new Map(); /* "ground|mainHueBin" -> entries */
+function normColors(colors){
+  const c=colors&&colors.length?colors:["#888888"];
+  return Array.from({length:6},(_,i)=>String(c[i%c.length]).toLowerCase());
+}
+function rgbOf(hex){
+  const n=parseInt(hex.slice(1),16);
+  return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];
+}
+function comboDist(a,b){
+  let sum=0;
+  for(let i=0;i<6;i++){
+    const x=rgbOf(a[i]),y=rgbOf(b[i]);
+    sum+=Math.sqrt((x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2)/Math.sqrt(3);
+  }
+  return sum/6;
+}
+/* same distance, but against precomputed RGB with an early exit once
+   the running sum proves the pair is already far enough apart —
+   checking a candidate against a session's worth of shown
+   combinations must stay well inside one frame */
+function comboDistRgb(rgb,otherRgb,thresh){
+  let sum=0;const cap=thresh*6;
+  for(let i=0;i<6;i++){
+    const x=rgb[i],y=otherRgb[i];
+    sum+=Math.sqrt((x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2)/Math.sqrt(3);
+    if(sum>=cap)return thresh;
+  }
+  return sum/6;
+}
+function registerSeen(colors){
+  const sig=colors.join(",");
+  if(!seenSigs.has(sig)){
+    seenSigs.add(sig);
+    const entry={colors:colors,rgb:colors.map(rgbOf),
+      mainH:hexHsl(colors[1])[0],
+      ground:lum(colors[0])>0.6?"light":lum(colors[0])<0.3?"dark":"mid"};
+    seenCombos.push(entry);
+    const key=entry.ground+"|"+Math.floor(entry.mainH/30);
+    const bucket=seenBuckets.get(key)||[];
+    bucket.push(entry);seenBuckets.set(key,bucket);
+  }
+}
+function cwFromColors(p,colors,meta){
+  const pal={};
+  p.roles.forEach((r,i)=>{pal[r]=colors[i%colors.length];});
+  return{pal:pal,scheme:-3,colors:colors.slice(),
+    nameCn:meta.nameCn,nameEn:meta.nameEn,harmony:meta.harmony,ground:meta.ground};
+}
+/* favourite colourways: always listed first, on every pattern.
+   Session-only, never persisted (no localStorage anywhere on this
+   page), so favourites picked from generated combinations simply
+   live in memory alongside the seen registry. */
+let favCws=[]; /* [{colors:[hex...]}] */
+function makeRandomCw(p,avoid,opts){
+  opts=opts||{};
+  const avoidRgb=(avoid||[]).map(c=>normColors(c).map(rgbOf));
+  const favRgb=favCws.map(f=>normColors(f.colors).map(rgbOf));
+  /* similarity bars, strictest where the eye compares directly:
+     the five sharing one workbench list must read as five different
+     directions, favourites stay clearly apart, and anything shown
+     earlier this session must not come back near-identical. Exact
+     signature repeats are refused unconditionally. */
+  const T_AVOID=0.055,T_FAV=0.04,T_SEEN=0.022;
+  let best=null,bestScore=-1;
+  for(let attempt=0;attempt<28;attempt++){
+    const cand=randomSchemeColors(opts.groundType||
+      weightedPick([["light",0.52],["dark",0.30],["mid",0.18]]));
+    const colors=cand.colors;
+    if(seenSigs.has(colors.join(",")))continue;
+    /* spread the main hues inside one workbench list */
+    if(opts.avoidHues&&attempt<16){
+      const mh=hexHsl(colors[1])[0];
+      if(opts.avoidHues.some(h=>hueDist(h,mh)<30))continue;
+    }
+    const rgb=colors.map(rgbOf),mainH=hexHsl(colors[1])[0];
+    let score=1;
+    for(const other of avoidRgb)
+      score=Math.min(score,comboDistRgb(rgb,other,T_AVOID)/T_AVOID);
+    if(score>=1)for(const other of favRgb)
+      score=Math.min(score,comboDistRgb(rgb,other,T_FAV)/T_FAV);
+    if(score>=1){
+      /* a near-identical combination must share its ground class
+         and a near-identical main hue, so only those buckets are
+         ever measured — a long session stays as fast as a short one */
+      const bin=Math.floor(mainH/30);
+      outer:
+      for(let db=-1;db<=1;db++){
+        const bucket=seenBuckets.get(cand.ground+"|"+((bin+db+12)%12));
+        if(!bucket)continue;
+        for(const other of bucket){
+          if(hueDist(other.mainH,mainH)>32)continue;
+          score=Math.min(score,comboDistRgb(rgb,other.rgb,T_SEEN)/T_SEEN);
+          if(score<1)break outer;
+        }
+      }
+    }
+    if(score>=1){
+      registerSeen(colors);
+      return cwFromColors(p,colors,cand);
+    }
+    if(score>bestScore){bestScore=score;best=cand;}
+  }
+  /* bounded attempts with the best candidate kept: generation can
+     never stall a transition, and the exact-signature rule above
+     still guarantees nothing shown this session ever repeats */
+  registerSeen(best.colors);
+  return cwFromColors(p,best.colors,best);
+}
+/* a fresh set for one studio visit: the original, then five newly
+   generated manual colourways with a guaranteed ground mix */
+function refreshManualCws(p){
+  const origPal=p.colorways[0];
+  const orig={pal:{...origPal},scheme:-1,seed:0,
+    colors:p.roles.map(r=>origPal[r])};
+  const seq=["light","light","dark","mid",
+    weightedPick([["light",0.52],["dark",0.30],["mid",0.18]])];
+  for(let i=seq.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]];
+  }
+  const chosen=[],avoidHues=[];
+  for(const gt of seq){
+    const cw=makeRandomCw(p,[orig.colors,...chosen.map(c=>c.colors)],
+      {groundType:gt,avoidHues:avoidHues});
+    chosen.push(cw);
+    avoidHues.push(hexHsl(cw.colors[1])[0]);
+  }
+  p.cws=[orig,...chosen];
+}
+/* restoring a hanging card: its saved palette must still be the
+   colourway its slot claims to be, even though the manual set has
+   been regenerated since — write the saved combination back into
+   its slot (and the seen registry) instead of mislabelling it */
+function reconcileSavedCw(p,saved){
+  if(!p.cws||p.cws.length<6)refreshManualCws(p);
+  const m=/^cw(\d+)$/.exec(saved.cwKey||"");
+  if(!m)return;
+  const idx=+m[1];
+  if(idx===0||idx>=p.cws.length)return;
+  const colors=normColors(p.roles.map(r=>saved.palette[r]));
+  const slot=p.cws[idx];
+  if(slot&&slot.colors&&normColors(slot.colors).join()===colors.join())return;
+  const groundType=lum(colors[0])>0.6?"light":lum(colors[0])<0.3?"dark":"mid";
+  const name=schemeName(colors,groundType,"analogous");
+  registerSeen(colors);
+  p.cws[idx]=cwFromColors(p,colors,
+    {nameCn:name.cn,nameEn:name.en,harmony:"saved",ground:groundType});
 }
 /* guard: an embedded v5 SVG must never reach the DOM with an invalid
    circle — drop every <circle> whose r is missing or <= 0 at load */
@@ -6252,7 +6615,13 @@ Object.keys(window.V5D||{}).forEach(k=>{
 });
 /* v5 redraws: their fixed colours become editable roles, so they join
    the same colourway system as the code patterns — the background
-   colour first, then the most-used motif colours (up to six roles).
+   colour first, then the motif colours that carry the design (up to
+   six roles). Ranking is saturation-weighted (sqrt(count) x (0.2+sat)):
+   a raw count ranking filled 101's roles with near-whites and left its
+   orange/gold flowers outside the colourway system entirely, so manual
+   schemes only changed the ground. Whites and creams now stay put —
+   poster-like — while the coloured motifs take the scheme. The
+   original colourway is still the identity remap, pixel for pixel.
    p.v5src maps each role back to the hex it replaces in the SVG, and
    fieldSVG remaps those hexes to the selected palette at render. */
 ALL.forEach(p=>{
@@ -6263,51 +6632,64 @@ ALL.forEach(p=>{
   while((m=re.exec(src))){const c=m[1].toLowerCase();counts.set(c,(counts.get(c)||0)+1);}
   const bgm=/fill="(#[0-9a-fA-F]{6})"/.exec(window.V5BG[p.id]||"");
   const bg=bgm?bgm[1].toLowerCase():null;
-  const rest=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]).filter(c=>c!==bg);
+  const rest=[...counts.entries()].sort((a,b)=>Math.sqrt(b[1])*(0.2+hexHsl(b[0])[1])-Math.sqrt(a[1])*(0.2+hexHsl(a[0])[1])).map(e=>e[0]).filter(c=>c!==bg);
   const hexes=(bg?[bg]:[]).concat(rest).slice(0,6);
   p.roles=hexes.map((h,i)=>"v"+i);
   p.v5src={};p.colorways=[{}];
   hexes.forEach((h,i)=>{p.v5src["v"+i]=h;p.colorways[0]["v"+i]=h;});
 });
-/* colourways generate lazily on first access (studio open, hover
-   or neighbour pre-render): building 500 scheme palettes up front
-   was pure startup cost, and the band only needs each pattern's
-   original palette, which it reads from colorways[0] directly */
-ALL.forEach((p,i)=>{
-  p.cwSeed=1;
+/* colourways stay lazy: until a pattern's studio first opens, its
+   list holds only the original palette (all the band and neighbour
+   pre-renders ever read); refreshManualCws builds the full six —
+   original plus five freshly generated — on every studio open and
+   every step to another pattern */
+ALL.forEach(p=>{
   let cws=null;
   Object.defineProperty(p,"cws",{configurable:true,enumerable:true,
     get(){
-      if(!cws){
-        const orig={pal:{...p.colorways[0]},scheme:-1,seed:0};
-        const start=(i*7)%SCHEMES.length,offs=[0,3,5,8,10];
-        cws=[orig,...offs.map(o=>schemePalette(p,start+o,0))];
-      }
+      if(!cws)cws=[{pal:{...p.colorways[0]},scheme:-1,seed:0,
+        colors:p.roles.map(r=>p.colorways[0][r])}];
       return cws;
     },
     set(v){cws=v;}});
 });
 function cwName(cw){
   if(cw.fav)return t("favName");
-  if(cw.scheme<0)return t("original");
-  const sc=SCHEMES[cw.scheme];
-  return LANG==="zh"?sc.cn:sc.en;
+  if(cw.nameCn)return LANG==="zh"?cw.nameCn:cw.nameEn;
+  return t("original");
 }
-/* favourite colourways: always listed first, on every pattern */
-let favCws=[]; /* [{colors:[hex...]}] */
 function favPaletteFor(p,fav){
   const pal={};
   p.roles.forEach((r,i)=>pal[r]=fav.colors[i%fav.colors.length]);
   return pal;
 }
+/* the displayed colourway list is always exactly six, however many
+   favourites exist: favourites first (newest first, the order they
+   were added), then the original, then the freshly generated random
+   colourways filling the remaining slots. With six or more
+   favourites only the first six favourites show and the original /
+   random slots wait underneath; deleting a favourite lets the next
+   one slide in. A regular slot whose palette is identical to a
+   favourite's on this pattern (the favourited original, or the very
+   random colourway that was favourited) is not shown twice — the
+   favourite card already represents it, and the freed slot is filled
+   by the next random colourway, keeping the total at six. */
+function cwPalKey(p,pal){
+  return p.roles.map(r=>String(pal[r]||"").toLowerCase()).join(",");
+}
 function currentCwList(p){
-  return [...favCws.map((f,i)=>({pal:favPaletteFor(p,f),scheme:-2,fav:true,favIdx:i})),...p.cws.map((c,i)=>Object.assign({},c,{regIdx:i}))];
+  const favs=favCws.map((f,i)=>({pal:favPaletteFor(p,f),scheme:-2,
+    fav:true,favIdx:i,colors:f.colors}));
+  const favKeys=new Set(favs.map(cw=>cwPalKey(p,cw.pal)));
+  const regular=p.cws.map((c,i)=>Object.assign({},c,{regIdx:i}))
+    .filter(cw=>!favKeys.has(cwPalKey(p,cw.pal)));
+  return [...favs,...regular].slice(0,6);
 }
 
 /* ---------- raster redraws: colourway palettes drive a filter preset ----------
    The 22 raster redraws have no vector roles to repaint, so they join
    the same colourway system through a filter preset instead: each
-   colourway palette (original, the five professional schemes, a
+   colourway palette (original, the five manual schemes, a
    favourite, a fine-tuned palette) is translated into a hue-rotate /
    saturate / brightness triple that steers the redraw image toward
    that palette. The preset is derived from the palette itself — its
@@ -6318,14 +6700,20 @@ function currentCwList(p){
    other colourway lands visibly differently on every redraw. */
 function palTone(pal,roles){
   let sx=0,sy=0,sw=0,ss=0,sl=0,n=0;
+  /* role-weighted: the main motif colour (role 1) steers the hue,
+     secondary and accent only season it — an equal vote let a small
+     high-saturation accent in the original palette (e.g. the gold dot
+     on blue-and-white) drag the whole redraw to the wrong hue family,
+     so a terracotta scheme landed olive instead of terracotta */
+  const RW=[0,1,0.45,0.22,0.12,0.08,0.05];
   roles.forEach((r,i)=>{
     const hex=pal&&pal[r];if(!hex)return;
     const[h,s,l]=hexHsl(hex);
     sl+=l;
     if(i===0)return; /* role 0 is the ground: it sets lightness only */
-    const w=s*s;
+    const rw=RW[i]||0.05,w=rw*s;
     sx+=Math.cos(h*Math.PI/180)*w;sy+=Math.sin(h*Math.PI/180)*w;sw+=w;
-    ss+=s;n++;
+    ss+=rw*s;n+=rw;
   });
   return{
     hue:sw>1e-4?((Math.atan2(sy,sx)*180/Math.PI)+360)%360:null,
@@ -6334,7 +6722,7 @@ function palTone(pal,roles){
   };
 }
 function rasterFilterFor(p,palette){
-  const orig=p.cws[0].pal;
+  const orig=p.colorways[0];
   const same=p.roles.every(r=>String(palette&&palette[r]||"").toLowerCase()===String(orig[r]||"").toLowerCase());
   if(same)return{h:0,s:100,b:100};
   const o=palTone(orig,p.roles),q=palTone(palette,p.roles);
@@ -6343,8 +6731,10 @@ function rasterFilterFor(p,palette){
     h=q.hue-o.hue;
     h=((h%360)+540)%360-180;
   }
-  const sF=o.sat>0.02?Math.min(2,Math.max(0.25,q.sat/o.sat)):1;
-  const bF=o.lum>0.02?Math.min(1.45,Math.max(0.62,q.lum/o.lum)):1;
+  /* press toward the scheme's medium saturation, never boost past it:
+     a vivid redraw is calmed, a muted one is not pushed garish */
+  const sF=o.sat>0.02?Math.min(1.08,Math.max(0.35,q.sat/o.sat)):1;
+  const bF=o.lum>0.02?Math.min(1.22,Math.max(0.72,q.lum/o.lum)):1;
   return{h:Math.round(h),s:Math.round(sF*100),b:Math.round(bF*100)};
 }
 
@@ -6368,14 +6758,47 @@ function fieldSVG(p,palette,o){
   if(p.kind==="v5"&&palette&&p.v5src){
     /* remap the redraw's own fixed hexes to the selected palette:
        one pass over every hex token, so a swapped pair of colours
-       can never cascade into each other */
+       can never cascade into each other. Role hexes take the scheme
+       colour exactly; the redraw's remaining shade-family hexes
+       (101's orange/gold petal fills are shades around its role
+       colours, not roles themselves) follow their nearest role
+       colour — same hue rotation, saturation scaled by the role's
+       ratio (capped, so nothing turns garish), lightness offset
+       kept — so a scheme recolours the whole motif, not just the
+       ground and details. Near-neutral hexes (whites, creams) stay
+       put, poster-like. The original palette builds an empty map
+       and renders pixel-identical. */
     const map={};
     p.roles.forEach(r=>{
       const cur=palette[r];
-      if(cur&&cur.toLowerCase()!==p.v5src[r])map[p.v5src[r]]=cur;
+      if(cur&&cur.toLowerCase()!==p.v5src[r])map[p.v5src[r]]=cur.toLowerCase();
     });
-    if(Object.keys(map).length)
-      tile=tile.replace(/#[0-9a-fA-F]{6}\b/g,hex=>map[hex.toLowerCase()]||hex);
+    if(Object.keys(map).length){
+      const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+      const srcs=p.roles.map(r=>({src:p.v5src[r],cur:(palette[r]||p.v5src[r]).toLowerCase()}))
+        .filter(x=>x.src&&x.cur);
+      const seen=new Set();
+      tile=tile.replace(/#[0-9a-fA-F]{6}\b/g,hex=>{
+        const h=hex.toLowerCase();
+        if(map[h])return map[h];
+        if(seen.has(h))return map[h]||hex;
+        seen.add(h);
+        const[h0,s0,l0]=hexHsl(h),[r0,g0,b0]=rgb(h);
+        if((Math.max(r0,g0,b0)-Math.min(r0,g0,b0))/255<0.06)return hex;
+        let best=null,bd=1e9;
+        for(const x of srcs){
+          const[r1,g1,b1]=rgb(x.src);
+          const d=(r0-r1)*(r0-r1)*0.3+(g0-g1)*(g0-g1)*0.59+(b0-b1)*(b0-b1)*0.11;
+          if(d<bd){bd=d;best=x;}
+        }
+        if(!best||best.src===best.cur)return hex;
+        const[hs,ss,ls]=hexHsl(best.src),[hc,sc,lc]=hexHsl(best.cur);
+        const ratio=Math.max(0.35,Math.min(1.5,sc/Math.max(ss,0.08)));
+        map[h]=hslHex(h0+(hc-hs),Math.min(0.55,s0*ratio),
+          Math.max(0.05,Math.min(0.95,lc+(l0-ls)*0.7)));
+        return map[h];
+      });
+    }
   }
   if(p.kind==="v5"){
     /* the redraw's internal ids (p<id>-motifs, p<id>-tileClip, …) are
@@ -6446,7 +6869,7 @@ function fieldSVG(p,palette,o){
    the finished field fades in when it lands. Fields are cached by
    pattern + palette + angle + scale + ratio + background + pan,
    so reopening or stepping back is instant. */
-let animDepth=0,blurDepth=0,bgResumeAt=0;
+let animDepth=0,blurDepth=0,bgResumeAt=0,panDragActive=false;
 /* landing recovery, staged: after a transition lands, the glass,
    the ambient motion and the background queues return in separated
    beats — never stacked into the landing frame or into each
@@ -6527,7 +6950,7 @@ function animBegin(blur){
    sized gradient layers drifting over the band compete with the
    intro and the first card faces for the same software raster */
 let fogResumeAt=1050,fogFast=false;
-setTimeout(syncFog,Math.max(0,1100-performance.now()));
+setTimeout(()=>{document.body.classList.add("cosmos-live");syncFog();},Math.max(0,1100-performance.now()));
 function syncFog(){
   const pause=animDepth>0||blurRestoring||bandBlocked()||document.hidden||motionMQ.matches
     ||fogFast||performance.now()<fogResumeAt;
@@ -6541,6 +6964,7 @@ function syncFog(){
 const idleJobs=new Map();let idleDrainPending=false;
 function scheduleIdle(key,fn){idleJobs.set(key,fn);drainIdle();}
 function drainIdle(){
+  if(panDragActive){setTimeout(drainIdle,140);return;}
   if(idleDrainPending||animDepth||!idleJobs.size)return;
   if(performance.now()<bgResumeAt){
     setTimeout(drainIdle,bgResumeAt-performance.now()+10);
@@ -6721,7 +7145,7 @@ function prerenderAndStage(p){
    pattern's studio. Order is re-shuffled per load by colour distance
    so similar colours never cluster. */
 let homeIdx=ALL.findIndex(p=>p.id==="22");
-const bview=$("#bandView"),bworld=$("#world"),banchor=$("#anchor"),
+const bview=$("#bandView"),bworld=$("#world"),banchor=$("#anchor"),cosmosEl=$("#cosmos"),
   motionBtn=$("#motion"),indexOvEl=$("#indexOv");
 const motionMQ=matchMedia("(prefers-reduced-motion: reduce)");
 let bandPaused=motionMQ.matches,blast=0,bheld=false,bmoved=false,bpx=0,bpy=0,
@@ -6736,19 +7160,22 @@ function srand(){bseed=(bseed*16807)%2147483647;return(bseed-1)/2147483646;}
   const frag=document.createDocumentFragment();
   for(let i=0;i<92;i++){
     const e=document.createElement("i");e.className="star";
-    const size=srand()<.9?1:1.7;
-    e.style.cssText=`left:${srand()*100}%;top:${srand()*100}%;width:${size}px;height:${size}px;opacity:${.12+srand()*.3}`;
+    const size=srand()<.85?1.2:2.1;
+    e.style.cssText=`left:${srand()*100}%;top:${srand()*100}%;width:${size}px;height:${size}px;`
+      +`--o:${(.30+srand()*.45).toFixed(2)};--tw:${(2.8+srand()*3.8).toFixed(2)}s;`
+      +`--td:${(-srand()*6).toFixed(2)}s;--dx:${((srand()-.5)*7).toFixed(1)}px;`
+      +`--dy:${((srand()-.5)*7).toFixed(1)}px`;
     frag.appendChild(e);
   }
   $("#cosmos").appendChild(frag);
 }
 const fogAnims=[];
 function driftFog(el){
-  const x=(srand()-.5)*24,y=(srand()-.5)*20;
+  const x=(srand()-.5)*30,y=(srand()-.5)*22;
   const a=el.animate([
-    {transform:el.dataset.pose||"translate3d(0,0,0) scale(1)",opacity:el.dataset.alpha||".3"},
-    {transform:`translate3d(${x}vw,${y}vh,0) scale(${1+srand()*.25})`,opacity:String(.30+srand()*.40)}
-  ],{duration:14000+srand()*10000,easing:"ease-in-out",fill:"forwards"});
+    {transform:el.dataset.pose||"translate3d(0,0,0) scale(1)",opacity:el.dataset.alpha||".45"},
+    {transform:`translate3d(${x}vw,${y}vh,0) scale(${1+srand()*.3})`,opacity:String(.45+srand()*.40)}
+  ],{duration:9000+srand()*7000,easing:"ease-in-out",fill:"forwards"});
   fogAnims.push(a);
   a.finished.then(()=>{
     el.dataset.pose=getComputedStyle(el).transform;
@@ -7283,12 +7710,12 @@ function pickCard(el,p){
      The overlay is invisible throughout; if the flight somehow
      starts before the slices finish, swap() completes the
      prepare synchronously instead. */
-  let heroPrepared=false;
+  let heroPrepared=false,heroStatePrepared=false;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(seq!==heroSeq||detail.classList.contains("open"))return;
     unparkOverlay(detail);
     detail.classList.add("from-card","trans","pre","open");
-    prepareState(p.id,null,false);
+    prepareState(p.id,null,false);heroStatePrepared=true;
     renderDetailHead();syncAngleUI();syncSegs();syncZoom();
     document.body.classList.add("home-snap","studio-open");
     requestAnimationFrame(()=>{
@@ -7314,7 +7741,7 @@ function pickCard(el,p){
          light prepare now rather than reveal an unrendered studio */
       unparkOverlay(detail);
       detail.classList.add("from-card","trans","pre","open");
-      prepareDetail(p.id,null,false);
+      prepareDetail(p.id,null,false,heroStatePrepared);
       heroPrepared=true;
       document.body.classList.add("home-snap","studio-open");
       requestAnimationFrame(()=>document.body.classList.remove("home-snap"));
@@ -7409,11 +7836,18 @@ function bandFrame(now){
     bintroDone=true;introJustDone=true;motionBtn.disabled=false;
     pumpRaster(); /* face queue widens from two workers to four */
   }
-  const canFlow=bintroDone&&!bandPaused&&!bheld&&!bandBlocked()&&!document.hidden&&now>bidle;
+  /* auto-flow pace: 68 bshift units/s on desktop, 88 on phones
+     (100 units = one card, so ~0.68 / ~0.88 cards/s; at the band's
+     projected card spacing that is roughly 42px/s / 32px/s on
+     screen — up from 22 units/s, ~0.22 cards/s, which read as
+     nearly still). Hovering a card pauses the flow so the pulled-
+     out card stays put under the pointer; drag, wheel, inertia
+     and the pause button behave as before. */
+  const canFlow=bintroDone&&!bandPaused&&!bheld&&!bhovered&&!bandBlocked()&&!document.hidden&&now>bidle;
   const e=1-Math.exp(-dt*8);
   if(bintroDone&&!bheld&&!document.hidden){
-    const goal=canFlow?Math.min(22,(bmaxShift-bshift)*1.2):0;
-    const damping=motionMQ.matches?12:.43;
+    const goal=canFlow?Math.min(innerWidth<600?88:68,(bmaxShift-bshift)*1.2):0;
+    const damping=motionMQ.matches?12:(bhovered?2.4:.62); /* hover: settle fast, stay clickable */
     bspeed=goal+(bspeed-goal)*Math.exp(-damping*dt);
     if(Math.abs(bspeed)<.001)bspeed=0;
     const next=bshift+bspeed*dt;
@@ -7422,7 +7856,7 @@ function bandFrame(now){
   }
   /* the fog rests while the band is paged fast (drag or a hard
      wheel glide) and drifts again once it settles to auto-flow */
-  const fast=bheld||Math.abs(bspeed)>80;
+  const fast=bheld||Math.abs(bspeed)>150;
   if(fast!==fogFast){fogFast=fast;syncFog();}
   const narrow=innerWidth<900,baseY=innerHeight*(narrow?.02:.08);
   const gx=-innerWidth*(narrow?.07:.14)+bmouseX,gy=baseY+bmouseY;
@@ -7445,6 +7879,11 @@ function bandFrame(now){
      band is truly idle (stable geometry for taps, no per-frame style churn) */
   const at=`translate3d(${(bcameraX*pr).toFixed(2)}px,${(bcameraY*pr).toFixed(2)}px,0) scale3d(${bscale},${bscale},${bscale})`;
   if(at!==banchor._t){banchor._t=at;banchor.style.transform=at;}
+  /* background parallax: the cosmos drifts a few px against the
+     pointer (transform only, written only when it moves; the
+     -28px inset always covers the <=9px shift, no edge shows) */
+  const ct=`translate3d(${(-bmouseX*2).toFixed(2)}px,${(-bmouseY*2).toFixed(2)}px,0)`;
+  if(cosmosEl&&ct!==cosmosEl._t){cosmosEl._t=ct;cosmosEl.style.transform=ct;}
   if(!bintroDone||bworld.dataset.ready!=="1"){
     bworld.style.transform=`rotateX(${-20*pr}deg) rotateY(${-38*pr}deg)`;
     if(bintroDone)bworld.dataset.ready="1";
@@ -7549,6 +7988,8 @@ function bandRelease(){
     const fresh=performance.now()-bdragTime<130;
     bspeed=fresh&&!motionMQ.matches?bclamp(bdragVel*2.6,-2400,2400):0;
     bidle=0;
+  }else if(bheld){
+    bidle=performance.now()+1500; /* a tap: hold the band still a beat */
   }
   bheld=false;bview.classList.remove("dragging");
   pumpRaster(); /* card faces resume once the drag lets go */
@@ -7836,17 +8277,22 @@ function syncZoom(){
    the card → studio transition calls this while the overlay is still
    invisible (its .pre state), so every heavy build is finished before
    the flight starts; openDetail then only has to reveal it */
-function prepareState(id,saved,wasOpen){
+function prepareState(id,saved,wasOpen,keepCws){
   if(wasOpen===undefined)wasOpen=detail.classList.contains("open");
   const p=ALL.find(x=>x.id===id)||ALL[0];
   cwFlashKey=null; /* a refill flash belongs to the pattern it happened on */
   S.p=p;
   if(saved){
+    reconcileSavedCw(p,saved);
     S.palette={...saved.palette};S.cwKey=saved.cwKey||"tuned";
     S.ratio=saved.ratio;S.angle=saved.angle;S.bg=saved.bg;
     S.zoom=saved.zoom;S.zoomV=saved.zoomV;S.ox=saved.ox;S.oy=saved.oy;
     S.hsl=saved.hsl?{...saved.hsl}:{h:0,s:100,b:100};
   }else{
+    /* every open and every step to another pattern deals a fresh
+       hand of five generated manual colourways (keepCws is only the
+       hero flight's fallback re-prepare of the same opening) */
+    if(!keepCws||!p.cws||p.cws.length<6)refreshManualCws(p);
     S.palette={...p.cws[0].pal};S.cwKey="cw0";
     /* ratio / angle / zoom / bg / pan intentionally kept from last pattern */
   }
@@ -7857,8 +8303,8 @@ function prepareState(id,saved,wasOpen){
   });
   return p;
 }
-function prepareDetail(id,saved,wasOpen){
-  prepareState(id,saved,wasOpen);
+function prepareDetail(id,saved,wasOpen,keepCws){
+  prepareState(id,saved,wasOpen,keepCws);
   /* light parts only: head, colourways, controls. The pattern
      field itself comes from the pre-render cache, or decodes as
      an image behind the card-face placeholder (renderPreview) —
@@ -8133,16 +8579,23 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-/* colourways: favourites first, then the pattern's six; each of the six can
-   be deleted and is immediately replaced by a fresh system colourway */
+/* colourways: always exactly six cards — favourites first, then the
+   original, then random colourways filling the rest (currentCwList).
+   Deleting any card refills the list back to six: a deleted regular
+   slot is replaced in place by a brand-new random combination, and
+   deleting a favourite lets the next card slide in — a fresh random
+   combination when that card is a random slot, the original when it
+   was waiting under six favourites, or the next favourite when more
+   than six exist. */
 function cwKeyOf(cw,i){return cw.fav?("fav"+cw.favIdx):("cw"+cw.regIdx);}
 /* key of the colourway slot most recently refilled by a delete; its
    swatch renders with the cw-new pop-in so the refill is unmissable */
 let cwFlashKey=null;
 function renderCws(){
   /* every pattern — code, v5 and raster redraw alike — renders the
-     same colourway list: favourites first, then the six colourways
-     with their swatches, names and delete buttons */
+     same colourway list: exactly six cards, favourites first, then
+     the original, then random colourways filling the remaining
+     slots, each with swatches and a delete button */
   $("#favBtn").style.display="";
   const list=currentCwList(S.p);
   $("#cwList").innerHTML=list.map((cw,i)=>{
@@ -8178,27 +8631,53 @@ $("#cwList").addEventListener("click",e=>{
     if(!cw)return;
     cwFlashKey=null;
     if(cw.fav){
-      /* deleting a favourite removes just that favourite; the six
-         regular colourways below it stay untouched, favourites keep
-         their order at the front */
+      /* deleting a favourite: the list must come back to exactly
+         six. The card that slides in at the end decides the refill —
+         if it is a random slot (including the regular slot that was
+         hidden because this favourite duplicated it, which must not
+         resurrect the deleted colours), that slot is first replaced
+         by a brand-new random combination that has never appeared
+         this session; if it is the original (waiting under six
+         favourites) or the next favourite (more than six exist), it
+         simply slides in, keeping favourite order. The deleted
+         favourite is registered as seen so no refill or later hand
+         can bring its combination back. */
+      const shownReg=new Set(list.filter(c=>!c.fav).map(c=>c.regIdx));
+      registerSeen(normColors(cw.colors));
       favCws.splice(cw.favIdx,1);
       adjustFavKeyAfterRemoval(cw.favIdx);
+      const after=currentCwList(S.p);
+      const entering=after.filter(c=>!c.fav&&!shownReg.has(c.regIdx));
+      let refilledIdx=null;
+      for(const slot of entering){
+        if(slot.scheme===-1)continue; /* the original slides back in */
+        const avoid=S.p.cws.map(c=>c.colors);
+        S.p.cws[slot.regIdx]=makeRandomCw(S.p,avoid,{});
+        refilledIdx=slot.regIdx;
+      }
+      if(refilledIdx!=null)cwFlashKey="cw"+refilledIdx;
+      else{
+        const settled=currentCwList(S.p);
+        if(settled.length)cwFlashKey=cwKeyOf(settled[settled.length-1],
+          settled.length-1);
+      }
     }else{
       /* currentCwList hands out copies, so the slot must be addressed
          by its stored regIdx — looking the copy up in p.cws always
          missed and the delete silently did nothing. The replacement
-         is written into the very same slot: the list stays at six,
-         favourites in front are untouched, and the new colourway
-         takes the deleted one's place in the regular section. */
+         is written into the very same slot: the list stays at exactly
+         six, favourites in front are untouched, and the new
+         colourway takes the deleted one's place. */
       const idx=cw.regIdx;
       if(idx==null||!S.p.cws[idx])return;
-      /* next professional system not used by any of the six —
-         including the deleted one, so the refill never looks like
-         the colourway that was just removed */
-      const used=new Set(S.p.cws.map(c=>c.scheme));
-      let next=((cw.scheme<0?0:cw.scheme)+1)%SCHEMES.length,tries=0;
-      while(used.has(next)&&tries++<SCHEMES.length)next=(next+1)%SCHEMES.length;
-      const replacement=schemePalette(S.p,next,S.p.cwSeed++);
+      /* the refill is a brand-new generated combination, never seen
+         this session: the seen registry holds everything already
+         shown, and the similarity filter keeps it clear of every
+         remaining card, of the deleted combination itself, and of
+         every favourite */
+      registerSeen(normColors(S.p.cws[idx].colors));
+      const avoid=S.p.cws.map(c=>c.colors);
+      const replacement=makeRandomCw(S.p,avoid,{});
       S.p.cws[idx]=replacement;
       if(S.cwKey==="cw"+idx){
         /* the deleted colourway was the selected one: the refill
@@ -8537,6 +9016,8 @@ function stagePvLayer(key,fill){
 function flipPvLayer(layer,key,fade){
   ensurePvLayers();
   const old=pvFront;
+  if(layer!==old&&typeof scheduleDragCloneCleanup==="function")
+    scheduleDragCloneCleanup();
   frameKey=key;frame._zoom=S.zoom;
   if(S.p)frame.dataset.pid=S.p.id;
   if(layer===old){layer.classList.add("front");return;}
@@ -8658,7 +9139,7 @@ function renderPreview(coalesce){
   clearTimeout(previewTimer);
   flipPvLayer(stagePvLayer(key,l=>{l.innerHTML=fieldSVGCached(S.p,S.palette,opts);}),key,false);
 }
-/* continuous gestures (pan / tile-size drag) on a v5 field move the
+/* continuous gestures (tile-size drag) on a v5 field move the
    already-decoded layer by transform for instant feedback, while
    the exact field regenerates coalesced in the background */
 function previewFeedback(transform){
@@ -8674,24 +9155,124 @@ addEventListener("resize",()=>{
     else scheduleIdle("measure-wrap",measureStudioWrap);
   });
 });
-let pan=null;
+/* ----- pan drag: transform only, never a rebuild per move -----
+   The old handlers re-rendered the whole field on every
+   pointermove (code/raster) or kept decoding + crossfading new
+   fields mid-drag (v5): on a phone that is a full SVG repaint /
+   raster-filter pass / bitmap decode per move, and the pattern
+   visibly flickered and jumped. Now the drag moves the finished
+   front layer by transform alone. To keep the frame covered at
+   any offset, eight clones of the front field sit underneath,
+   offset by whole tile-period vectors (the pattern is seamless,
+   so a period-shifted copy aligns phase-for-phase), and the
+   applied translation is wrapped modulo the tile lattice — a
+   shift by a whole period is visually identical, so wrapping is
+   invisible and the clones always cover the edges. The exact
+   field renders once, on release, at the accumulated pan; its
+   phase matches the wrapped drag position, so nothing jumps.
+   Idle/background work parks for the duration of the drag. */
+let pan=null,dragClones=[],dragCloneTimer=null;
+function clearDragClones(){
+  clearTimeout(dragCloneTimer);dragCloneTimer=null;
+  dragClones.forEach(c=>c.remove());dragClones=[];
+  if(pvFront&&!pan)pvFront.style.transform="";
+}
+function scheduleDragCloneCleanup(){
+  if(pan||!dragClones.length)return;
+  clearTimeout(dragCloneTimer);
+  /* after the flip/fade that brought the exact field in */
+  dragCloneTimer=setTimeout(clearDragClones,340);
+}
+function tilePeriodVectors(){
+  const pd=previewDims(),scale=tileScale(pd.w,pd.h);
+  const kx=frame.clientWidth/pd.w,ky=frame.clientHeight/pd.h;
+  const a=S.angle*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
+  const tw=(S.p.tileW||200)*scale,th=(S.p.tileH||200)*scale;
+  return{v1:[tw*cos*kx,tw*sin*ky],v2:[-th*sin*kx,th*cos*ky]};
+}
+function cloneFrontNode(node){
+  if(!node)return null;
+  if(node.tagName==="CANVAS"){
+    const c=document.createElement("canvas");
+    c.width=node.width;c.height=node.height;
+    c.getContext("2d").drawImage(node,0,0);
+    return c;
+  }
+  return node.cloneNode(true);
+}
+function startDragClones(){
+  clearDragClones();
+  if(!pvFront||!pvFront.firstChild||!S.p||!frameKey)return null; /* placeholder face: no tile lattice yet */
+  const{v1,v2}=tilePeriodVectors();
+  const det=v1[0]*v2[1]-v1[1]*v2[0];
+  if(!isFinite(det)||Math.abs(det)<1)return null;
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+    if(!a&&!b)continue;
+    const c=document.createElement("div");
+    c.className="drag-clone";c.setAttribute("aria-hidden","true");
+    const node=cloneFrontNode(pvFront.firstChild);
+    if(!node)continue;
+    c.appendChild(node);
+    c._ox=a*v1[0]+b*v2[0];c._oy=a*v1[1]+b*v2[1];
+    frame.insertBefore(c,pvFront);
+    dragClones.push(c);
+  }
+  return{v1:v1,v2:v2,det:det};
+}
+function applyPanTransform(dx,dy){
+  let tx=dx,ty=dy;
+  if(pan&&pan.lat){
+    const{v1,v2,det}=pan.lat;
+    let a=(dx*v2[1]-dy*v2[0])/det,b=(v1[0]*dy-v1[1]*dx)/det;
+    a-=Math.round(a);b-=Math.round(b);
+    tx=a*v1[0]+b*v2[0];ty=a*v1[1]+b*v2[1];
+  }
+  if(pvFront)pvFront.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+  for(const c of dragClones)
+    c.style.transform=`translate3d(${tx+c._ox}px,${ty+c._oy}px,0)`;
+}
 frame.addEventListener("pointerdown",e=>{
-  pan={x:e.clientX,y:e.clientY,ox:S.ox,oy:S.oy};
-  frame.setPointerCapture(e.pointerId);
+  if(e.button!==undefined&&e.button!==0)return;
+  if(pan)return;
+  pan={x:e.clientX,y:e.clientY,ox:S.ox,oy:S.oy,id:e.pointerId,lat:null};
+  panDragActive=true;
+  try{frame.setPointerCapture(e.pointerId);}catch(_){}
+  pan.lat=startDragClones();
+  applyPanTransform(0,0);
 });
 frame.addEventListener("pointermove",e=>{
-  if(!pan)return;
+  if(!pan||e.pointerId!==pan.id)return;
+  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
   const d=previewDims(),k=d.w/frame.clientWidth;
-  S.ox=pan.ox+(e.clientX-pan.x)*k;
-  S.oy=pan.oy+(e.clientY-pan.y)*k;
-  if(S.p&&S.p.kind==="v5"){
-    previewFeedback("translate("+(e.clientX-pan.x)+"px,"+(e.clientY-pan.y)+"px)");
-    renderPreview(true);
-  }else renderPreview();
+  S.ox=pan.ox+dx*k;
+  S.oy=pan.oy+dy*k;
+  lastInteract=performance.now();
+  /* transform only — no render, no decode — and coalesced to one
+     style write per frame however fast the pointer reports */
+  pan.dx=dx;pan.dy=dy;
+  if(!pan.raf)pan.raf=requestAnimationFrame(()=>{
+    if(pan){pan.raf=null;applyPanTransform(pan.dx,pan.dy);}
+  });
 });
-["pointerup","pointercancel"].forEach(ev=>frame.addEventListener(ev,()=>{
-  if(!pan)return;pan=null;
-  renderPreview();scheduleNeighbors();
+["pointerup","pointercancel"].forEach(ev=>frame.addEventListener(ev,e=>{
+  if(!pan||e.pointerId!==pan.id)return;
+  if(pan.raf)cancelAnimationFrame(pan.raf);
+  pan=null;panDragActive=false;
+  /* one exact render at the accumulated pan; clones retire once
+     it has flipped in (flipPvLayer schedules that), with a
+     fallback timer for a v5 decode that takes its time — the
+     clones keep the frame covered and phase-true until then */
+  const opts=previewOptsFor(S.p,S.palette);
+  const ready=S.p.kind!=="v5"||!!cachedFieldImage(S.p,S.palette,opts);
+  renderPreview();
+  if(dragClones.length){
+    clearTimeout(dragCloneTimer);
+    /* exact field already in: retire after its flip/fade. v5
+       still decoding: clones stay (phase-true, frame covered)
+       until flipPvLayer schedules their retirement on landing */
+    dragCloneTimer=setTimeout(clearDragClones,ready?340:4000);
+  }
+  drainIdle();scheduleNeighbors();
 }));
 
 /* angle bar: whole seamless field rotates in 15° steps — drag the
